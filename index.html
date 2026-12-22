@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japan Kade — Electric &amp; Hire Purchase Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name" id="brandNameDisplay">Japan Kade</span>
+          <span class="brand-sub" data-i18n="brandSub">Electric &amp; Installments</span>
+        </div>
+        <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span data-i18n="navDashboard">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="daily">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+          <span data-i18n="navDaily">Daily Tracker</span>
+          <span class="nav-badge danger" id="overdueBadge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-view="activities">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span data-i18n="navActivities">Daily Activities</span>
+          <span class="nav-badge info" id="todayActBadge" style="display:none;">0</span>
+        </button>
+        <button class="nav-item" data-view="installments">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span data-i18n="navInstallments">Installments</span>
+        </button>
+        <button class="nav-item" data-view="inventory">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span data-i18n="navInventory">Electric Items</span>
+        </button>
+        <button class="nav-item" data-view="customers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span data-i18n="navCustomers">Customers &amp; NIC</span>
+        </button>
+        <button class="nav-item" data-view="reports">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <span data-i18n="navReports">Reports (PDF / Excel)</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="navSettings">Backup &amp; Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="today-pill">
+          <span class="dot-live"></span>
+          <div>
+            <div class="today-label" data-i18n="todayDateLabel">Today</div>
+            <div class="today-value" id="sidebarDate">--</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-title" id="pageTitle">Dashboard</h1>
+        </div>
+
+        <div class="topbar-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="globalSearch" placeholder="Search customer, NIC, card code, tracking code..." data-i18n-placeholder="globalSearchPlaceholder" />
+          <button type="button" class="search-clear-btn" id="clearSearchBtn" title="Clear search" aria-label="Clear search" style="display:none;">✕</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" id="quickSaleBtn">
+            <span>+</span> <span data-i18n="newSaleBtn">New Installment</span>
+          </button>
+          <button class="btn btn-outline btn-sm" id="langToggleBtn" title="Switch Language (EN / සිංහල)">
+            EN / සිං
+          </button>
+          <button class="icon-btn icon-btn-log" id="systemLogReportBtn" title="System Log Report (Audit &amp; Export)" aria-label="System Log Report">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15l2 2 4-4"/></svg>
+          </button>
+          <button class="icon-btn" id="themeToggleBtn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <div id="demoModeBanner" class="demo-banner" style="display:none;">
+          <div class="demo-banner-text">
+            <span>✨</span>
+            <div>
+              <strong>Sample Demo Data Active</strong> — All demo records will automatically disappear as soon as you enter your first real Customer, Electric Item, or Installment Sale.
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-xs" id="dismissDemoBtn">Clear Demo Now</button>
+        </div>
+        <!-- VIEW: DASHBOARD -->
+        <section class="view active" id="view-dashboard">
+          <!-- Top Row: Hero Overview + Area Chart (2fr) & Donut Chart (1fr) -->
+          <div class="dash-top-grid">
+            <div class="card dash-hero-card">
+              <div class="hero-main">
+                <div class="hero-left">
+                  <div class="card-title" data-i18n="navDashboard">Dashboard</div>
+                  <p class="card-subtitle" data-i18n="portfolioHealthSub">Overview of Installments &amp; Collections</p>
+                  <div class="hero-big-num" id="heroBigCollected">Rs. 0</div>
+                  <div class="hero-big-label">Total Collected (Down + Installments)</div>
+                  <div class="hero-sub-num" id="heroActiveCount">0</div>
+                  <div class="hero-big-label">Active Installment Plans</div>
+                  <button class="btn btn-pink btn-sm" style="margin-top:12px;" onclick="app.openDailyWithFilter('due_today')">Today's Collections →</button>
+                </div>
+                <div class="hero-chart-wrap" id="heroAreaChart"></div>
+              </div>
+              <div class="hero-mini-stats" id="dashboardKpis"></div>
+            </div>
+
+            <div class="card dash-donut-card">
+              <div class="card-header" style="margin-bottom:8px;">
+                <div>
+                  <h2 class="card-title" data-i18n="dailyStatusTitle">Payment Status</h2>
+                  <p class="card-subtitle" data-i18n="dailyStatusSub">Daily aging share</p>
+                </div>
+              </div>
+              <div id="agingDonutChart"></div>
+            </div>
+          </div>
+
+          <!-- Middle Row: 4 Vibrant Full-Gradient Aging Cards -->
+          <div class="gradient-cards-grid" id="agingBucketsGrid"></div>
+
+          <!-- Bottom Row: Today's Activities & Right Collection/Cashflow Stack -->
+          <div class="dash-bottom-grid">
+            <div class="card dash-activities-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title" data-i18n="todayActivitiesTitle">Recent Activities</h2>
+                  <p class="card-subtitle" data-i18n="todayActivitiesSub">Latest updates recorded today</p>
+                </div>
+                <button class="btn btn-outline btn-xs" onclick="app.navigate('activities')" data-i18n="viewAllActivities">View All →</button>
+              </div>
+              <div id="dashboardActivitiesFeed"></div>
+            </div>
+
+            <div class="dash-right-col">
+              <div class="card">
+                <div class="card-header wrap-header">
+                  <div>
+                    <h2 class="card-title" data-i18n="dueTodayTitle">Today's Collections (Must Collect Today)</h2>
+                    <p class="card-subtitle" data-i18n="dueTodaySub">Customers due today — with address &amp; card code</p>
+                  </div>
+                  <div class="header-actions">
+                    <span class="badge badge-on_time" id="todayCollectionBadge" style="font-size:0.8rem;padding:5px 11px;">Target: Rs. 0</span>
+                    <button class="btn btn-pink btn-xs" onclick="app.openDailyWithFilter('due_today')" data-i18n="fullRouteBtn">Full Route →</button>
+                  </div>
+                </div>
+                <div class="table-wrap" id="dashboardDueList"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 class="card-title" data-i18n="portfolioHealthTitle">Cashflow &amp; Profit Snapshot</h2>
+                    <p class="card-subtitle" data-i18n="portfolioHealthSub">Purchase cost vs Selling + 4% / 5% Interest</p>
+                  </div>
+                  <button class="btn btn-outline btn-xs" onclick="app.navigate('reports')">Reports →</button>
+                </div>
+                <div id="dashboardCashflowSummary"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: DAILY TRACKER -->
+        <section class="view" id="view-daily">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h2 class="card-title" data-i18n="dailyTrackerTitle">Daily Payment &amp; Aging Tracker</h2>
+                <p class="card-subtitle" data-i18n="dailyTrackerSub">Monitor On-Time, Late, Over 60 Days, Over 90 Days &amp; Non-Payers</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-outline btn-sm" id="exportDailyCsvBtn">Export CSV</button>
+                <button class="btn btn-outline btn-sm" onclick="window.print()">Print Sheet</button>
+              </div>
+            </div>
+
+            <div class="filter-tabs" id="dailyFilterTabs">
+              <button class="filter-tab active" data-status="all">All (<span id="cnt-all">0</span>)</button>
+              <button class="filter-tab" data-status="due_today">To Collect Today (<span id="cnt-due_today">0</span>)</button>
+              <button class="filter-tab" data-status="paid_today">Paid Today (<span id="cnt-paid_today">0</span>)</button>
+              <button class="filter-tab tab-ontime" data-status="on_time">On-Time (<span id="cnt-on_time">0</span>)</button>
+              <button class="filter-tab tab-late" data-status="late">Late 1–60d (<span id="cnt-late">0</span>)</button>
+              <button class="filter-tab tab-60" data-status="over_60">Over 60 Days (<span id="cnt-over_60">0</span>)</button>
+              <button class="filter-tab tab-90" data-status="over_90">Over 90 Days (<span id="cnt-over_90">0</span>)</button>
+              <button class="filter-tab tab-defaulter" data-status="defaulter">Non-Payers (<span id="cnt-defaulter">0</span>)</button>
+            </div>
+
+            <div class="table-wrap" id="dailyTrackerTable"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: DAILY ACTIVITIES -->
+        <section class="view" id="view-activities">
+          <div class="kpi-grid" id="activitiesSummaryKpis"></div>
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h2 class="card-title" data-i18n="dailyActivitiesTitle">Daily Activity Log</h2>
+                <p class="card-subtitle" data-i18n="dailyActivitiesSub">Complete daily record of payments, sales, NIC registrations &amp; item updates</p>
+              </div>
+              <div class="header-actions">
+                <input type="date" id="activityDateFilter" class="input-sm" />
+                <button class="btn btn-outline btn-sm" id="activityTodayBtn">Today</button>
+                <button class="btn btn-outline btn-sm" id="activityAllDatesBtn">All Dates</button>
+                <button class="btn btn-primary btn-sm" onclick="app.openSystemLogReportModal()">🛡 System Log Report</button>
+              </div>
+            </div>
+
+            <div class="filter-tabs" id="activityTypeTabs">
+              <button class="filter-tab active" data-type="all">All</button>
+              <button class="filter-tab" data-type="payment">Payments</button>
+              <button class="filter-tab" data-type="sale">New Sales</button>
+              <button class="filter-tab" data-type="customer">Customers (NIC)</button>
+              <button class="filter-tab" data-type="item">Inventory</button>
+              <button class="filter-tab" data-type="flag">Status Flags</button>
+            </div>
+
+            <div id="dailyActivitiesList"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: INSTALLMENTS -->
+        <section class="view" id="view-installments">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h2 class="card-title" data-i18n="installmentsTitle">Installment Contracts (Gewanna Denawa)</h2>
+                <p class="card-subtitle" data-i18n="installmentsSub">4% &amp; 5% monthly interest plans, schedules &amp; receipts</p>
+              </div>
+              <div class="header-actions">
+                <select id="installmentStatusFilter" class="input-sm">
+                  <option value="all">All Contracts</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                  <option value="defaulter">Defaulter</option>
+                </select>
+                <button class="btn btn-primary btn-sm" id="addInstallmentBtn">+ New Installment Sale</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="installmentsTable"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: INVENTORY -->
+        <section class="view" id="view-inventory">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h2 class="card-title" data-i18n="inventoryTitle">Electric Items Inventory (Badu)</h2>
+                <p class="card-subtitle" data-i18n="inventorySub">Track purchase price, selling price, profit margin &amp; stock</p>
+              </div>
+              <div class="header-actions">
+                <select id="inventoryCategoryFilter" class="input-sm">
+                  <option value="all">All Categories</option>
+                  <option value="TV & Audio">TV &amp; Audio</option>
+                  <option value="Refrigerator">Refrigerator</option>
+                  <option value="Washing Machine">Washing Machine</option>
+                  <option value="Kitchen Appliances">Kitchen Appliances</option>
+                  <option value="Fans & Cooling">Fans &amp; Cooling</option>
+                  <option value="Power Tools">Power Tools</option>
+                  <option value="Other">Other</option>
+                </select>
+                <button class="btn btn-primary btn-sm" id="addItemBtn">+ Add Electric Item</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="inventoryTable"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: CUSTOMERS & NIC -->
+        <section class="view" id="view-customers">
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h2 class="card-title" data-i18n="customersTitle">Customers &amp; NIC Registry</h2>
+                <p class="card-subtitle" data-i18n="customersSub">Register NIC number, address, phone, guarantor &amp; NIC photos</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-primary btn-sm" id="addCustomerBtn">+ Register Customer (NIC)</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="customersTable"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: REPORTS (PDF & EXCEL) -->
+        <section class="view" id="view-reports">
+          <div class="reports-grid">
+            <div class="card report-card report-card-installment">
+              <div class="card-header wrap-header">
+                <div>
+                  <h2 class="card-title" data-i18n="repInstallmentTitle">Installment Loan Report</h2>
+                  <p class="card-subtitle" data-i18n="repInstallmentSub">Agreement Card Codes, balances, interest &amp; aging status</p>
+                </div>
+                <div class="header-actions">
+                  <select id="repInstallmentFilter" class="input-sm">
+                    <option value="all">All Contracts</option>
+                    <option value="due_today">To Collect Today</option>
+                    <option value="active">Active Only</option>
+                    <option value="on_time">On-Time</option>
+                    <option value="late">Late (1–60d)</option>
+                    <option value="over_60">Over 60 Days</option>
+                    <option value="over_90">Over 90 Days</option>
+                    <option value="defaulter">Non-Payers</option>
+                    <option value="completed">Completed</option>
+                  </select>
+                </div>
+              </div>
+              <div id="repInstallmentSummary" class="report-summary-box"></div>
+              <div class="report-btn-row">
+                <button class="btn btn-success" id="exportInstExcelBtn">📊 Download Excel (.xls)</button>
+                <button class="btn btn-primary" id="exportInstPdfBtn">📄 Export / Print PDF</button>
+              </div>
+            </div>
+
+            <div class="card report-card report-card-stock">
+              <div class="card-header wrap-header">
+                <div>
+                  <h2 class="card-title" data-i18n="repStockTitle">Electric Items Stock Report</h2>
+                  <p class="card-subtitle" data-i18n="repStockSub">Tracking codes, purchase vs selling value, profit &amp; stock</p>
+                </div>
+                <div class="header-actions">
+                  <select id="repStockFilter" class="input-sm">
+                    <option value="all">All Items</option>
+                    <option value="low">Low Stock (≤ 2 pcs)</option>
+                    <option value="in_stock">In Stock Only</option>
+                  </select>
+                </div>
+              </div>
+              <div id="repStockSummary" class="report-summary-box"></div>
+              <div class="report-btn-row">
+                <button class="btn btn-success" id="exportStockExcelBtn">📊 Download Excel (.xls)</button>
+                <button class="btn btn-primary" id="exportStockPdfBtn">📄 Export / Print PDF</button>
+              </div>
+            </div>
+
+            <div class="card report-card report-card-syslog">
+              <div class="card-header wrap-header">
+                <div>
+                  <h2 class="card-title">System Log &amp; Audit Report</h2>
+                  <p class="card-subtitle">All activities, admin deletions, voids &amp; security events</p>
+                </div>
+              </div>
+              <div id="repSysLogSummary" class="report-summary-box"></div>
+              <div class="report-btn-row">
+                <button class="btn btn-success" id="exportSysLogExcelBtn">📊 Download Excel (.xls)</button>
+                <button class="btn btn-primary" id="exportSysLogPdfBtn">📄 Export / Print PDF</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title" id="repPreviewTitle">Report Preview</h2>
+                <p class="card-subtitle">Live preview of the selected report</p>
+              </div>
+              <div class="header-actions">
+                <button class="btn btn-outline btn-sm active-preview-btn" id="previewInstBtn">Preview Installments</button>
+                <button class="btn btn-outline btn-sm" id="previewStockBtn">Preview Stock</button>
+                <button class="btn btn-outline btn-sm" id="previewSysLogBtn">Preview System Log</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="repPreviewTable"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: SETTINGS & BACKUP -->
+        <section class="view" id="view-settings">
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Business Settings</h2>
+                  <p class="card-subtitle">Configure Japan Kade defaults</p>
+                </div>
+              </div>
+              <form id="settingsForm" class="form-stack">
+                <div class="form-group">
+                  <label>Business Name</label>
+                  <input type="text" id="setBizName" required />
+                </div>
+                <div class="form-group">
+                  <label>Shop Address</label>
+                  <input type="text" id="setBizAddress" />
+                </div>
+                <div class="form-group">
+                  <label>Shop Phone / WhatsApp</label>
+                  <input type="text" id="setBizPhone" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Default Interest Rate (%)</label>
+                    <select id="setDefaultRate">
+                      <option value="4">4% Monthly</option>
+                      <option value="5">5% Monthly</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Currency Symbol</label>
+                    <input type="text" id="setCurrency" value="Rs." />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Data Backup &amp; Restore</h2>
+                  <p class="card-subtitle">Your data is saved automatically in this browser. Download a backup regularly.</p>
+                </div>
+              </div>
+              <div class="backup-actions">
+                <button type="button" class="btn btn-primary" id="exportJsonBtn">🔐 Download Full Backup (.json)</button>
+                <button type="button" class="btn btn-outline" id="importJsonBtn">🔐 Upload / Restore Backup (.json)</button>
+                <div class="auto-backup-box">
+                  <label class="auto-backup-toggle">
+                    <input type="checkbox" id="autoBackupToggle" checked />
+                    <div>
+                      <strong>Automatic Daily Backup Download</strong>
+                      <small id="autoBackupStatus">Checking daily backup status...</small>
+                    </div>
+                  </label>
+                </div>
+                <div id="dailySnapshotsList"></div>
+                <hr class="divider" />
+                <button type="button" class="btn btn-outline" id="loadDemoBtn">Load Sample Demo Data</button>
+                <button type="button" class="btn btn-danger-outline" id="clearAllDataBtn">Reset All Data</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Admin Password &amp; Security</h2>
+                  <p class="card-subtitle">Required when deleting activities, voiding payments, or resetting data (Default: <code>1234</code>)</p>
+                </div>
+              </div>
+              <form id="adminPasswordForm" class="form-stack">
+                <div class="form-group">
+                  <label>Current Admin Password</label>
+                  <input type="password" id="curAdminPwd" required placeholder="Enter current password" />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>New Admin Password</label>
+                    <input type="password" id="newAdminPwd" required minlength="4" placeholder="Min 4 characters" />
+                  </div>
+                  <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirmAdminPwd" required minlength="4" placeholder="Repeat new password" />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">🔐 Update Admin Password</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" id="modalBox" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalTitle">Modal</h3>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
