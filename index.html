@@ -3,13 +3,251 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Japan Kade — Electric &amp; Hire Purchase Manager</title>
+  <title>Business Hub — Multi-Business Manager</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Business Hub Portal Overlay -->
+  <div class="bh-overlay open" id="businessHubOverlay">
+    <div class="bh-shell">
+      <div class="bh-header">
+        <div class="bh-brand">
+          <div class="bh-logo-badge">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+          </div>
+          <div>
+            <h1>Business Hub</h1>
+            <p>Select your business type &amp; register with your Business Name</p>
+          </div>
+        </div>
+        <div class="bh-header-actions">
+          <span class="bh-pill">All-in-One Suite</span>
+        </div>
+      </div>
+
+      <div class="bh-cards-grid" id="bhTypeGrid">
+        <button type="button" class="bh-card bh-card-electric active" data-bh-type="electric">
+          <div class="bh-card-icon">⚡</div>
+          <div class="bh-card-body">
+            <h3>Electric Shops</h3>
+            <p>Installments (4% / 5%), Cash Sales, Inventory, Barcode Labels &amp; A5 Receipts</p>
+          </div>
+          <span class="bh-card-tag">Hire Purchase &amp; POS</span>
+        </button>
+
+        <button type="button" class="bh-card bh-card-seettu" data-bh-type="seettu">
+          <div class="bh-card-icon">🪙</div>
+          <div class="bh-card-body">
+            <h3>සීට්ටු (Seettu — Sinhala)</h3>
+            <p>වෙන්දේසි සීට්ටු කළමනාකරණය, සාමාජික වාරික, වට දිනුම් සහ ගෙවීම්</p>
+          </div>
+          <span class="bh-card-tag">සිංහලෙන්</span>
+        </button>
+
+        <button type="button" class="bh-card bh-card-cheques" data-bh-type="cheques">
+          <div class="bh-card-icon">🧾</div>
+          <div class="bh-card-body">
+            <h3>PD Cheque</h3>
+            <p>Post-Dated Cheques Finance, Bank Deposit Schedules, Holds &amp; Returns</p>
+          </div>
+          <span class="bh-card-tag">Cheque Finance</span>
+        </button>
+
+        <button type="button" class="bh-card bh-card-invoice" data-bh-type="invoice">
+          <div class="bh-card-icon">📄</div>
+          <div class="bh-card-body">
+            <h3>Invoice / Any Other Business</h3>
+            <p>Professional Invoices for Shops, Services &amp; Any Business with A5/A4 Print</p>
+          </div>
+          <span class="bh-card-tag">Universal Billing</span>
+        </button>
+      </div>
+
+      <form class="bh-register-bar" id="bhRegisterForm">
+        <div class="bh-input-wrap">
+          <label for="bhBizNameInput">Your Business Name *</label>
+          <input type="text" id="bhBizNameInput" required placeholder="e.g. Japan Kade, Saman Seettuwa, Lanka Traders..." autocomplete="off" />
+        </div>
+        <button type="submit" class="btn btn-primary bh-launch-btn" id="bhLaunchBtn">Open &amp; Register Business →</button>
+      </form>
+      <div class="bh-foot-note">Powered by <strong>Business Hub</strong> · Every receipt &amp; invoice carries your Business Name</div>
+    </div>
+  </div>
+
+  <!-- Orbis Cashflow Auth & Cloud Setup Gate -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="orbis-card mode-login" id="orbisCard">
+      <!-- Animated Liquid SVG Wave & 3D Floating Spheres -->
+      <div class="orbis-bg-layer" aria-hidden="true">
+        <svg class="orbis-wave-svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="orbisWaveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#669bbc" />
+              <stop offset="52%" stop-color="#3b6e91" />
+              <stop offset="100%" stop-color="#1d4466" />
+            </linearGradient>
+          </defs>
+          <path fill="url(#orbisWaveGrad)" d="M0,0 L485,0 C530,75 455,145 505,220 C548,285 462,360 512,435 C548,492 480,552 465,600 L0,600 Z" />
+        </svg>
+      </div>
+      <div class="orbis-sphere orbis-s1" aria-hidden="true"></div>
+      <div class="orbis-sphere orbis-s2" aria-hidden="true"></div>
+      <div class="orbis-sphere orbis-s3" aria-hidden="true"></div>
+
+      <!-- Hero Side (Blue Wave Panel) -->
+      <div class="orbis-hero-pane">
+        <div class="orbis-hero-top">
+          <div class="orbis-brand-pill">
+            <span class="orbis-mini-orb"></span>
+            <span id="authBizTitle">Business Hub</span>
+          </div>
+          <button type="button" class="orbis-lang-btn" id="btnOrbisLang" title="Switch Language">🌐 සිංහල</button>
+        </div>
+
+        <div class="orbis-hero-center">
+          <h1 class="orbis-hero-title" id="orbisHeroTitle">WELCOME BACK</h1>
+          <p class="orbis-hero-sub" id="orbisHeroSub">YOUR INSTALLMENT WORKSPACE, IN ONE PLACE</p>
+          <div class="orbis-cloud-badge" id="authServerStatus">
+            <span class="sync-dot syncing"></span>
+            <span>Connecting to Japan Kade Cloud...</span>
+          </div>
+        </div>
+
+        <div class="orbis-hero-foot">
+          <span id="orbisHeroFootText">Business Hub · Multi-Business Cloud Suite</span>
+        </div>
+      </div>
+
+      <!-- Form Side (White Panel) -->
+      <div class="orbis-form-pane">
+        <!-- Loading State -->
+        <div id="authLoadingPanel" class="orbis-panel">
+          <div class="orbis-spinner"></div>
+          <div class="auth-loading-msg" id="authLoadingText">Checking cloud database &amp; session...</div>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="authLoginForm" class="orbis-panel orbis-form" style="display:none;">
+          <div class="orbis-form-head">
+            <h2 data-auth-i18n="signInTitle">Sign in</h2>
+            <p data-auth-i18n="signInSub">Sign in to your Japan Kade cloud workspace</p>
+          </div>
+
+          <div class="orbis-field">
+            <span class="orbis-field-icon">✉️</span>
+            <input type="email" id="loginEmail" required placeholder="Email Address" autocomplete="username email" />
+          </div>
+
+          <div class="orbis-field">
+            <span class="orbis-field-icon">🔒</span>
+            <input type="password" id="loginPassword" required placeholder="Password" autocomplete="current-password" />
+            <button type="button" class="orbis-show-btn" id="toggleLoginPwdBtn">Show</button>
+          </div>
+
+          <div class="orbis-form-meta">
+            <label class="remember-row">
+              <input type="checkbox" id="loginRemember" checked />
+              <span data-auth-i18n="keepSignedIn">Keep me signed in</span>
+            </label>
+            <button type="button" class="orbis-text-link" id="btnSwitchToPin" style="display:none;">Use Quick PIN</button>
+          </div>
+
+          <div class="auth-error" id="authLoginError" style="display:none;"></div>
+          <button type="submit" class="orbis-submit-btn" id="loginSubmitBtn" data-auth-i18n="signInBtn">Sign in</button>
+
+          <div class="orbis-switch-row">
+            <span data-auth-i18n="newUserPrompt">New user?</span>
+            <button type="button" class="orbis-text-link strong" id="btnOrbisToSignup" data-auth-i18n="createAccountLink">Create Account</button>
+          </div>
+        </form>
+
+        <!-- Create Account / First-Time Admin Setup Form -->
+        <form id="authSignupForm" class="orbis-panel orbis-form" style="display:none;">
+          <div class="orbis-form-head">
+            <h2 id="signupHeading" data-auth-i18n="createAccountTitle">Create Account</h2>
+            <p id="signupSubtitle">Create your private Japan Kade account</p>
+          </div>
+
+          <div class="orbis-field">
+            <span class="orbis-field-icon">👤</span>
+            <input type="text" id="setupName" required placeholder="Business / Owner Name" autocomplete="name" />
+          </div>
+
+          <div class="orbis-field">
+            <span class="orbis-field-icon">✉️</span>
+            <input type="email" id="setupEmail" required placeholder="Email Address" autocomplete="email" />
+          </div>
+
+          <div class="orbis-field">
+            <span class="orbis-field-icon">🔒</span>
+            <input type="password" id="setupPassword" required minlength="6" placeholder="Set Password (min 6 chars)" autocomplete="new-password" />
+            <button type="button" class="orbis-show-btn" id="toggleSetupPwdBtn">Show</button>
+          </div>
+
+          <div class="auth-error" id="authSetupError" style="display:none;"></div>
+          <div class="auth-success" id="authSetupSuccess" style="display:none;"></div>
+          <button type="submit" class="orbis-submit-btn" id="setupSubmitBtn" data-auth-i18n="createAccountBtn">Create Account</button>
+
+          <div class="orbis-switch-row" id="signupToLoginRow">
+            <span data-auth-i18n="haveAccountPrompt">Already have an account?</span>
+            <button type="button" class="orbis-text-link strong" id="btnOrbisToLogin" data-auth-i18n="signInLink">Sign in</button>
+          </div>
+        </form>
+
+        <!-- Quick 4-6 Digit PIN Unlock Form -->
+        <form id="formOrbisPin" class="orbis-panel orbis-form" style="display:none;">
+          <div class="orbis-form-head">
+            <h2>Quick Unlock</h2>
+            <p id="pinUserCaption">Enter your 4–6 digit workspace PIN</p>
+          </div>
+
+          <div class="orbis-field">
+            <span class="orbis-field-icon">🔢</span>
+            <input type="password" id="orbisPinInput" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" required placeholder="Enter 4–6 digit Quick PIN" autocomplete="off" />
+          </div>
+
+          <div class="auth-error" id="authPinError" style="display:none;"></div>
+          <button type="submit" class="orbis-submit-btn" id="pinSubmitBtn">Unlock Workspace →</button>
+
+          <div class="orbis-switch-row">
+            <button type="button" class="orbis-text-link strong" id="btnOrbisPinToEmail">Sign in with Email &amp; Password instead</button>
+          </div>
+        </form>
+
+        <!-- Connection Failed / Offline Option -->
+        <div id="authOfflinePanel" class="orbis-panel orbis-form" style="display:none;">
+          <div class="orbis-form-head">
+            <h2>Connection Offline</h2>
+            <p>Unable to reach Japan Kade Cloud</p>
+          </div>
+          <div class="warn-banner" id="authOfflineMsg">Unable to connect to Japan Kade Cloud server. Please check your internet connection.</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+            <button type="button" class="orbis-submit-btn" id="authRetryBtn">↻ Retry Cloud Connection</button>
+            <button type="button" class="btn btn-outline" id="authUseOfflineBtn">Continue Offline (This Device Only)</button>
+          </div>
+        </div>
+
+        <!-- Subtle Cloud / Offline Advanced Drawer -->
+        <details class="orbis-advanced">
+          <summary>Cloud Server Connection Settings</summary>
+          <div class="form-stack" style="margin-top:8px;">
+            <div class="form-group">
+              <label>Cloudflare Worker API URL</label>
+              <input type="url" id="authCloudUrlInput" placeholder="https://japankade-api.japankade.workers.dev" />
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="authSaveCloudUrlBtn">Save &amp; Reconnect</button>
+              <button type="button" class="btn btn-outline btn-sm" id="authOfflineBypassBtn">Offline Mode</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+
   <div class="app-shell">
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
@@ -20,8 +258,8 @@
           </svg>
         </div>
         <div class="brand-text">
-          <span class="brand-name" id="brandNameDisplay">Japan Kade</span>
-          <span class="brand-sub" data-i18n="brandSub">Electric &amp; Installments</span>
+          <span class="brand-name" id="brandNameDisplay">Business Hub</span>
+          <span class="brand-sub" id="brandSubDisplay" data-i18n="brandSub">Electric &amp; Installments</span>
         </div>
         <button class="icon-btn mobile-close" id="closeSidebarBtn" aria-label="Close menu">✕</button>
       </div>
@@ -53,17 +291,40 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span data-i18n="navCustomers">Customers &amp; NIC</span>
         </button>
+        <button class="nav-item" data-view="invoices">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M8 13h8M8 17h5"/></svg>
+          <span>Invoices (Any Business)</span>
+        </button>
         <button class="nav-item" data-view="reports">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
           <span data-i18n="navReports">Reports (PDF / Excel)</span>
         </button>
         <button class="nav-item" data-view="settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span data-i18n="navSettings">Backup &amp; Settings</span>
+          <span data-i18n="navSettings">Access, Cloud &amp; Backup</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="nav-item bh-switch-nav" id="openBusinessHubBtn" style="margin-bottom:6px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M17.5 14v7"/></svg>
+          <span>Business Hub (Switch)</span>
+        </button>
+        <div class="sidebar-user-card" id="sidebarUserCard" style="display:none;">
+          <div class="sidebar-user-info">
+            <div class="sidebar-user-avatar" id="sidebarUserAvatar">A</div>
+            <div class="sidebar-user-text">
+              <div class="sidebar-user-name" id="sidebarUserName">User</div>
+              <div class="sidebar-user-meta">
+                <span class="role-pill" id="sidebarUserRole">Admin</span>
+                <span class="sidebar-user-email" id="sidebarUserEmail">-</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="icon-btn sidebar-logout-btn" id="sidebarLogoutBtn" title="Sign Out" aria-label="Sign Out">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
         <div class="today-pill">
           <span class="dot-live"></span>
           <div>
@@ -91,6 +352,17 @@
         </div>
 
         <div class="topbar-actions">
+          <button type="button" class="sub-status-pill" id="bhSubPill" title="Subscription Status &amp; Plans" style="display:none;">1-Month Trial</button>
+          <button type="button" class="cloud-sync-pill" id="cloudSyncPill" title="Cloud Sync &amp; User Access Status">
+            <span class="sync-dot" id="cloudSyncDot"></span>
+            <span id="cloudSyncText">Local</span>
+          </button>
+          <button type="button" class="icon-btn" id="lockScreenBtn" title="Quick PIN Lock Screen" aria-label="Lock Screen" style="display:none;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </button>
+          <button class="btn btn-success btn-sm" id="quickCashSaleBtn" onclick="app.openCashSaleModal()">
+            <span>+</span> <span>Cash Sale</span>
+          </button>
           <button class="btn btn-primary btn-sm" id="quickSaleBtn">
             <span>+</span> <span data-i18n="newSaleBtn">New Installment</span>
           </button>
@@ -118,18 +390,18 @@
         </div>
         <!-- VIEW: DASHBOARD -->
         <section class="view active" id="view-dashboard">
-          <!-- Top Row: Hero Overview + Area Chart (2fr) & Donut Chart (1fr) -->
+          <!-- Top Row: Executive Portfolio Hero (2.15fr) & Payment Status Donut (1fr) -->
           <div class="dash-top-grid">
-            <div class="card dash-hero-card">
+            <div class="card dash-hero-card dash-hero-rich">
               <div class="hero-main">
                 <div class="hero-left">
                   <div class="card-title" data-i18n="navDashboard">Dashboard</div>
-                  <p class="card-subtitle" data-i18n="portfolioHealthSub">Overview of Installments &amp; Collections</p>
+                  <p class="card-subtitle" data-i18n="portfolioHealthSub">Portfolio &amp; Collection Overview</p>
                   <div class="hero-big-num" id="heroBigCollected">Rs. 0</div>
-                  <div class="hero-big-label">Total Collected (Down + Installments)</div>
+                  <div class="hero-big-label">Total Collected (Down + Installments + Cash)</div>
                   <div class="hero-sub-num" id="heroActiveCount">0</div>
                   <div class="hero-big-label">Active Installment Plans</div>
-                  <button class="btn btn-pink btn-sm" style="margin-top:12px;" onclick="app.openDailyWithFilter('due_today')">Today's Collections →</button>
+                  <button class="btn btn-hero-cta btn-sm" style="margin-top:14px;" onclick="app.openDailyWithFilter('due_today')">Today's Collections →</button>
                 </div>
                 <div class="hero-chart-wrap" id="heroAreaChart"></div>
               </div>
@@ -140,18 +412,29 @@
               <div class="card-header" style="margin-bottom:8px;">
                 <div>
                   <h2 class="card-title" data-i18n="dailyStatusTitle">Payment Status</h2>
-                  <p class="card-subtitle" data-i18n="dailyStatusSub">Daily aging share</p>
+                  <p class="card-subtitle" data-i18n="dailyStatusSub">Click a status to filter tracker</p>
                 </div>
               </div>
               <div id="agingDonutChart"></div>
             </div>
           </div>
 
-          <!-- Middle Row: 4 Vibrant Full-Gradient Aging Cards -->
-          <div class="gradient-cards-grid" id="agingBucketsGrid"></div>
-
-          <!-- Bottom Row: Today's Activities & Right Collection/Cashflow Stack -->
+          <!-- Bottom Row: Today's Collections & Recent Activities -->
           <div class="dash-bottom-grid">
+            <div class="card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h2 class="card-title" data-i18n="dueTodayTitle">Today's Collections (Must Collect Today)</h2>
+                  <p class="card-subtitle" data-i18n="dueTodaySub">Customers due today — with address &amp; card code</p>
+                </div>
+                <div class="header-actions">
+                  <span class="badge badge-on_time" id="todayCollectionBadge" style="font-size:0.8rem;padding:5px 11px;">Target: Rs. 0</span>
+                  <button class="btn btn-pink btn-xs" onclick="app.openDailyWithFilter('due_today')" data-i18n="fullRouteBtn">Full Route →</button>
+                </div>
+              </div>
+              <div class="table-wrap" id="dashboardDueList"></div>
+            </div>
+
             <div class="card dash-activities-card">
               <div class="card-header">
                 <div>
@@ -161,33 +444,6 @@
                 <button class="btn btn-outline btn-xs" onclick="app.navigate('activities')" data-i18n="viewAllActivities">View All →</button>
               </div>
               <div id="dashboardActivitiesFeed"></div>
-            </div>
-
-            <div class="dash-right-col">
-              <div class="card">
-                <div class="card-header wrap-header">
-                  <div>
-                    <h2 class="card-title" data-i18n="dueTodayTitle">Today's Collections (Must Collect Today)</h2>
-                    <p class="card-subtitle" data-i18n="dueTodaySub">Customers due today — with address &amp; card code</p>
-                  </div>
-                  <div class="header-actions">
-                    <span class="badge badge-on_time" id="todayCollectionBadge" style="font-size:0.8rem;padding:5px 11px;">Target: Rs. 0</span>
-                    <button class="btn btn-pink btn-xs" onclick="app.openDailyWithFilter('due_today')" data-i18n="fullRouteBtn">Full Route →</button>
-                  </div>
-                </div>
-                <div class="table-wrap" id="dashboardDueList"></div>
-              </div>
-
-              <div class="card">
-                <div class="card-header">
-                  <div>
-                    <h2 class="card-title" data-i18n="portfolioHealthTitle">Cashflow &amp; Profit Snapshot</h2>
-                    <p class="card-subtitle" data-i18n="portfolioHealthSub">Purchase cost vs Selling + 4% / 5% Interest</p>
-                  </div>
-                  <button class="btn btn-outline btn-xs" onclick="app.navigate('reports')">Reports →</button>
-                </div>
-                <div id="dashboardCashflowSummary"></div>
-              </div>
             </div>
           </div>
         </section>
@@ -292,6 +548,7 @@
                   <option value="Power Tools">Power Tools</option>
                   <option value="Other">Other</option>
                 </select>
+                <button class="btn btn-outline btn-sm" onclick="app.openLabelModal()">Print Labels</button>
                 <button class="btn btn-primary btn-sm" id="addItemBtn">+ Add Electric Item</button>
               </div>
             </div>
@@ -381,6 +638,28 @@
             </div>
           </div>
 
+          <div class="reports-grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));">
+            <div class="card card-accent-emerald">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Profit &amp; Stock Value</h2>
+                  <p class="card-subtitle">Cash sales profit, installment markup &amp; inventory value</p>
+                </div>
+              </div>
+              <div id="repProfitSummary" class="report-summary-box" style="margin-bottom:0;"></div>
+            </div>
+            <div class="card card-accent-steel">
+              <div class="card-header wrap-header">
+                <div>
+                  <h2 class="card-title">Cash Sales</h2>
+                  <p class="card-subtitle">Direct shop cash/card sales with A5 reprint &amp; cancel</p>
+                </div>
+                <button type="button" class="btn btn-success btn-xs" onclick="app.openCashSaleModal()">+ Cash Sale</button>
+              </div>
+              <div class="table-wrap" id="repCashSales" style="max-height:260px;overflow-y:auto;"></div>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-header">
               <div>
@@ -397,14 +676,32 @@
           </div>
         </section>
 
-        <!-- VIEW: SETTINGS & BACKUP -->
+        <!-- VIEW: INVOICES (Any Other Business) -->
+        <section class="view" id="view-invoices">
+          <div class="kpi-grid" id="invoiceKpisGrid"></div>
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h2 class="card-title">Invoices &amp; General Billing</h2>
+                <p class="card-subtitle">Create &amp; print rich branded invoices for any business</p>
+              </div>
+              <div class="header-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="newInvoiceBtn" onclick="app.openInvoiceModal()">+ New Invoice</button>
+              </div>
+            </div>
+            <div class="table-wrap" id="invoicesTableWrap"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: SETTINGS (Cashflow 2-Column Layout) -->
         <section class="view" id="view-settings">
-          <div class="settings-grid">
-            <div class="card">
+          <div class="settings-grid cashflow-settings-grid">
+            <!-- Card 1: Business Settings -->
+            <div class="card card-accent-steel">
               <div class="card-header">
                 <div>
                   <h2 class="card-title">Business Settings</h2>
-                  <p class="card-subtitle">Configure Japan Kade defaults</p>
+                  <p class="card-subtitle">Configure shop defaults, interest rate &amp; currency</p>
                 </div>
               </div>
               <form id="settingsForm" class="form-stack">
@@ -433,20 +730,182 @@
                     <input type="text" id="setCurrency" value="Rs." />
                   </div>
                 </div>
-                <button type="submit" class="btn btn-primary">Save Settings</button>
+                <button type="submit" class="btn btn-primary">Save Business Settings</button>
               </form>
             </div>
 
-            <div class="card">
+            <!-- Card 2: Reminders & Security Lock -->
+            <div class="card card-accent-emerald">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">Data Backup &amp; Restore</h2>
-                  <p class="card-subtitle">Your data is saved automatically in this browser. Download a backup regularly.</p>
+                  <h2 class="card-title">Collection Reminders &amp; Alerts</h2>
+                  <p class="card-subtitle">Daily collection alerts &amp; automatic idle screen lock</p>
                 </div>
               </div>
-              <div class="backup-actions">
-                <button type="button" class="btn btn-primary" id="exportJsonBtn">🔐 Download Full Backup (.json)</button>
-                <button type="button" class="btn btn-outline" id="importJsonBtn">🔐 Upload / Restore Backup (.json)</button>
+              <form id="reminderSettingsForm" class="form-stack">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Daily Collection Alert Time</label>
+                    <input type="time" id="setReminderTime" value="09:00" />
+                  </div>
+                  <div class="form-group">
+                    <label>Auto-Lock Idle Timeout</label>
+                    <select id="setIdleLockMinutes">
+                      <option value="5" selected>5 Minutes (Recommended)</option>
+                      <option value="15">15 Minutes</option>
+                      <option value="0">Disabled</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="auto-backup-box" id="reminderStatusBox">
+                  <strong style="font-size:0.83rem;">Browser Collection Notifications</strong>
+                  <small id="reminderStatusText" style="display:block;color:var(--text-muted);margin-top:2px;">Checking notification status...</small>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Save Reminder Settings</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnEnableBrowserNotify">🔔 Enable Browser Alerts</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnTestReminderAlert">⚡ Test Today's Alert</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Card 3: Account, Email Logins & Quick PIN Security -->
+            <div class="card card-accent-navy" id="accountAccessCard">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Account &amp; Security</h2>
+                  <p class="card-subtitle">Email login, Quick PIN unlock &amp; staff user management</p>
+                </div>
+                <span class="role-pill" id="settingsRoleBadge">Offline</span>
+              </div>
+              <div class="account-profile-box" id="accountProfileBox"></div>
+              <div class="sync-btn-row" id="cloudQuickActions" style="margin:12px 0;">
+                <button type="button" class="btn btn-primary btn-sm" id="manualSyncNowBtn">↻ Sync Now</button>
+                <button type="button" class="btn btn-outline btn-sm" id="settingsLockNowBtn" style="display:none;">🔒 Quick Lock</button>
+                <button type="button" class="btn btn-danger-outline btn-sm" id="settingsSignOutBtn">Sign Out</button>
+              </div>
+
+              <hr class="divider" />
+
+              <div class="settings-split-forms">
+                <form id="userPasswordForm" class="form-stack">
+                  <div style="font-size:0.84rem;font-weight:700;color:var(--text);">Change Login Password</div>
+                  <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="curUserPwd" required placeholder="Current password" />
+                  </div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>New Password (min 6)</label>
+                      <input type="password" id="newUserPwd" required minlength="6" placeholder="Min 6 chars" />
+                    </div>
+                    <div class="form-group">
+                      <label>Confirm Password</label>
+                      <input type="password" id="confirmUserPwd" required minlength="6" placeholder="Repeat" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">🔐 Update Password</button>
+                </form>
+
+                <form id="formSetQuickPin" class="form-stack" style="margin-top:6px;">
+                  <div style="font-size:0.84rem;font-weight:700;color:var(--text);">Quick Unlock PIN (4–6 Digits)</div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label>Set / Update Quick PIN</label>
+                      <input type="password" id="secQuickPin" inputmode="numeric" pattern="[0-9]{4,6}" minlength="4" maxlength="6" placeholder="e.g. 2580" />
+                    </div>
+                    <div class="form-group" style="justify-content:flex-end;">
+                      <div style="display:flex;gap:8px;margin-top:18px;">
+                        <button type="submit" class="btn btn-outline btn-sm" style="flex:1;">Save Quick PIN</button>
+                        <button type="button" class="btn btn-danger-outline btn-sm" id="btnClearQuickPin" style="display:none;">Remove</button>
+                      </div>
+                    </div>
+                  </div>
+                  <small id="quickPinStatusNote" style="font-size:0.74rem;color:var(--text-muted);">Set a 4–6 digit PIN for fast screen unlock after 5-minute idle lock.</small>
+                </form>
+              </div>
+
+              <!-- Admin User Access Management -->
+              <div id="userManagementCard" style="margin-top:14px;">
+                <hr class="divider" style="margin:12px 0;" />
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+                  <div>
+                    <strong style="font-size:0.88rem;display:block;">User Access &amp; Email Logins</strong>
+                    <small style="font-size:0.74rem;color:var(--text-muted);">Approve signup requests or add Staff / Admin accounts</small>
+                  </div>
+                  <button type="button" class="btn btn-primary btn-xs" id="addUserBtn">+ Add User</button>
+                </div>
+                <div id="usersListWrap" class="users-list-wrap"></div>
+                <div id="bhSubAdminBox" style="margin-top:12px;padding:12px;border-radius:10px;background:var(--surface-alt);border:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+                    <div>
+                      <strong style="font-size:0.84rem;display:block;">Subscription &amp; Trial Control (Admin Only)</strong>
+                      <small style="font-size:0.73rem;color:var(--text-muted);">Manage 1-Month Free Trial, Monthly &amp; Yearly plans for clients</small>
+                    </div>
+                  </div>
+                  <div id="bhSubAdminList" class="users-list-wrap"></div>
+                </div>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin:12px 0 6px;">
+                  <strong style="font-size:0.8rem;">Recent Login &amp; Access Activity</strong>
+                  <button type="button" class="btn btn-outline btn-xs" id="openFullAuditLogsBtn">Full Audit Log →</button>
+                </div>
+                <div id="recentAuthLogsWrap" class="auth-logs-mini"></div>
+              </div>
+
+              <!-- Offline PIN Fallback -->
+              <div id="localPinCard" style="margin-top:14px;">
+                <hr class="divider" style="margin:12px 0;" />
+                <div style="font-size:0.84rem;font-weight:700;margin-bottom:4px;">Local Offline Security PIN</div>
+                <p id="localPinSubtitle" style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">Used only in offline mode (Default: <code>1234</code>).</p>
+                <form id="adminPasswordForm" class="form-stack">
+                  <div class="form-row-3">
+                    <div class="form-group">
+                      <label>Current PIN</label>
+                      <input type="password" id="curAdminPwd" required placeholder="Current PIN" />
+                    </div>
+                    <div class="form-group">
+                      <label>New PIN</label>
+                      <input type="password" id="newAdminPwd" required minlength="4" placeholder="Min 4 chars" />
+                    </div>
+                    <div class="form-group">
+                      <label>Confirm</label>
+                      <input type="password" id="confirmAdminPwd" required minlength="4" placeholder="Repeat" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-sm">🔐 Update Local PIN</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Card 4: Backups, Cloud Sync & Data -->
+            <div class="card card-accent-sky" id="cloudDbSettingsCard">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Backups &amp; Cloud Data</h2>
+                  <p class="card-subtitle">Cloudflare D1 multi-device sync, .json backups &amp; CSV exports</p>
+                </div>
+              </div>
+              <form id="cloudUrlSettingsForm" class="form-stack">
+                <div class="form-group">
+                  <label>Cloud Server API URL</label>
+                  <input type="url" id="setCloudApiUrl" placeholder="https://japankade-api.japankade.workers.dev" />
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Save &amp; Test Cloud</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="pullFromCloudBtn">↓ Pull Latest</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="pushLocalToCloudBtn">↑ Push Local to Cloud</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="saveCloudSnapshotBtn">☁ Save Cloud Backup</button>
+                </div>
+              </form>
+              <div id="cloudSyncMetaBox" class="cloud-meta-box" style="margin:12px 0;"></div>
+              <div id="cloudBackupsListWrap" style="margin-bottom:12px;"></div>
+
+              <hr class="divider" />
+              <div class="backup-actions" style="margin-top:12px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:1;" id="exportJsonBtn">🔐 Export Backup (.json)</button>
+                  <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="importJsonBtn">🔐 Import Backup (.json)</button>
+                </div>
                 <div class="auto-backup-box">
                   <label class="auto-backup-toggle">
                     <input type="checkbox" id="autoBackupToggle" checked />
@@ -458,35 +917,11 @@
                 </div>
                 <div id="dailySnapshotsList"></div>
                 <hr class="divider" />
-                <button type="button" class="btn btn-outline" id="loadDemoBtn">Load Sample Demo Data</button>
-                <button type="button" class="btn btn-danger-outline" id="clearAllDataBtn">Reset All Data</button>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div>
-                  <h2 class="card-title">Admin Password &amp; Security</h2>
-                  <p class="card-subtitle">Required when deleting activities, voiding payments, or resetting data (Default: <code>1234</code>)</p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-outline btn-sm" style="flex:1;" id="loadDemoBtn">Load Sample Data</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" style="flex:1;" id="clearAllDataBtn">Reset All Data</button>
                 </div>
               </div>
-              <form id="adminPasswordForm" class="form-stack">
-                <div class="form-group">
-                  <label>Current Admin Password</label>
-                  <input type="password" id="curAdminPwd" required placeholder="Enter current password" />
-                </div>
-                <div class="form-row">
-                  <div class="form-group">
-                    <label>New Admin Password</label>
-                    <input type="password" id="newAdminPwd" required minlength="4" placeholder="Min 4 characters" />
-                  </div>
-                  <div class="form-group">
-                    <label>Confirm New Password</label>
-                    <input type="password" id="confirmAdminPwd" required minlength="4" placeholder="Repeat new password" />
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-primary">🔐 Update Admin Password</button>
-              </form>
             </div>
           </div>
         </section>
@@ -495,6 +930,40 @@
   </div>
 
   <!-- MODAL CONTAINER -->
+  <div class="bh-sub-overlay" id="bhSubGate" style="display:none;">
+    <div class="bh-sub-card">
+      <div class="bh-sub-head">
+        <div>
+          <span class="bh-sub-badge" id="bhSubGateBadge">Trial / Plan Expired</span>
+          <h2 id="bhSubGateTitle">Activate Your Business Hub Plan</h2>
+          <p id="bhSubGateDesc">Your 1-month free trial or subscription has ended. Choose Monthly or Yearly below to continue.</p>
+        </div>
+        <div class="bh-sub-user">
+          <span>Account / Business</span>
+          <strong id="bhSubGateAccount">-</strong>
+        </div>
+      </div>
+      <div class="bh-plans-grid">
+        <div class="bh-plan-box">
+          <span class="bh-plan-tag">Monthly Plan</span>
+          <div class="bh-plan-price">Rs. 1,500 <small>/ month</small></div>
+          <p>Full access to Electric Shops, Seettu (Sinhala), PD Cheque &amp; Invoices + Cloud Sync</p>
+          <button type="button" class="btn btn-outline btn-sm" onclick="app.requestSubscriptionPlan('Monthly (Rs. 1,500 / month)')">Activate Monthly →</button>
+        </div>
+        <div class="bh-plan-box is-featured">
+          <span class="bh-plan-tag">Yearly Plan · Best Value</span>
+          <div class="bh-plan-price">Rs. 15,000 <small>/ year</small></div>
+          <p>Save 2 months free · Full Business Hub access, backups &amp; priority support</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="app.requestSubscriptionPlan('Yearly (Rs. 15,000 / year)')">Activate Yearly →</button>
+        </div>
+      </div>
+      <div class="bh-sub-foot">
+        <button type="button" class="btn btn-outline btn-sm" id="bhSubSignOutBtn">Sign Out / Switch Business</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="app.requestSubscriptionPlan('Monthly / Yearly Renewal')">💬 Contact Admin on WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal" id="modalBox" role="dialog" aria-modal="true">
       <div class="modal-header">

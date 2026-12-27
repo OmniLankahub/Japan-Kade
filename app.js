@@ -1,7 +1,15 @@
+/* JsBarcode 3.11.6 (MIT licence, Johan Lindell) */
+/*! JsBarcode v3.11.6 | (c) Johan Lindell | MIT license */
+!function(t){var e={};function n(r){if(e[r])return e[r].exports;var o=e[r]={i:r,l:!1,exports:{}};return t[r].call(o.exports,o,o.exports,n),o.l=!0,o.exports}n.m=t,n.c=e,n.d=function(t,e,r){n.o(t,e)||Object.defineProperty(t,e,{enumerable:!0,get:r})},n.r=function(t){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(t,"__esModule",{value:!0})},n.t=function(t,e){if(1&e&&(t=n(t)),8&e)return t;if(4&e&&"object"==typeof t&&t&&t.__esModule)return t;var r=Object.create(null);if(n.r(r),Object.defineProperty(r,"default",{enumerable:!0,value:t}),2&e&&"string"!=typeof t)for(var o in t)n.d(r,o,function(e){return t[e]}.bind(null,o));return r},n.n=function(t){var e=t&&t.__esModule?function(){return t.default}:function(){return t};return n.d(e,"a",e),e},n.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},n.p="",n(n.s=7)}([function(t,e,n){"use strict";var r;function o(t,e,n){return e in t?Object.defineProperty(t,e,{value:n,enumerable:!0,configurable:!0,writable:!0}):t[e]=n,t}Object.defineProperty(e,"__esModule",{value:!0});var i=e.SET_A=0,a=e.SET_B=1,u=e.SET_C=2,s=(e.SHIFT=98,e.START_A=103),f=e.START_B=104,c=e.START_C=105;e.MODULO=103,e.STOP=106,e.FNC1=207,e.SET_BY_CODE=(o(r={},s,i),o(r,f,a),o(r,c,u),r),e.SWAP={101:i,100:a,99:u},e.A_START_CHAR=String.fromCharCode(208),e.B_START_CHAR=String.fromCharCode(209),e.C_START_CHAR=String.fromCharCode(210),e.A_CHARS="[\0-_È-Ï]",e.B_CHARS="[ -È-Ï]",e.C_CHARS="(Ï*[0-9]{2}Ï*)",e.BARS=[11011001100,11001101100,11001100110,10010011e3,10010001100,10001001100,10011001e3,10011000100,10001100100,11001001e3,11001000100,11000100100,10110011100,10011011100,10011001110,10111001100,10011101100,10011100110,11001110010,11001011100,11001001110,11011100100,11001110100,11101101110,11101001100,11100101100,11100100110,11101100100,11100110100,11100110010,11011011e3,11011000110,11000110110,10100011e3,10001011e3,10001000110,10110001e3,10001101e3,10001100010,11010001e3,11000101e3,11000100010,10110111e3,10110001110,10001101110,10111011e3,10111000110,10001110110,11101110110,11010001110,11000101110,11011101e3,11011100010,11011101110,11101011e3,11101000110,11100010110,11101101e3,11101100010,11100011010,11101111010,11001000010,11110001010,1010011e4,10100001100,1001011e4,10010000110,10000101100,10000100110,1011001e4,10110000100,1001101e4,10011000010,10000110100,10000110010,11000010010,1100101e4,11110111010,11000010100,10001111010,10100111100,10010111100,10010011110,10111100100,10011110100,10011110010,11110100100,11110010100,11110010010,11011011110,11011110110,11110110110,10101111e3,10100011110,10001011110,10111101e3,10111100010,11110101e3,11110100010,10111011110,10111101110,11101011110,11110101110,11010000100,1101001e4,11010011100,1100011101011]},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(11),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e);var r=function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t.substring(1),n));return r.bytes=t.split("").map((function(t){return t.charCodeAt(0)})),r}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return/^[\x00-\x7F\xC8-\xD3]+$/.test(this.data)}},{key:"encode",value:function(){var t=this.bytes,n=t.shift()-105,r=u.SET_BY_CODE[n];if(void 0===r)throw new RangeError("The encoding does not start with a start character.");!0===this.shouldEncodeAsEan128()&&t.unshift(u.FNC1);var o=e.next(t,1,r);return{text:this.text===this.data?this.text.replace(/[^\x20-\x7E]/g,""):this.text,data:e.getBar(n)+o.result+e.getBar((o.checksum+n)%u.MODULO)+e.getBar(u.STOP)}}},{key:"shouldEncodeAsEan128",value:function(){var t=this.options.ean128||!1;return"string"==typeof t&&(t="true"===t.toLowerCase()),t}}],[{key:"getBar",value:function(t){return u.BARS[t]?u.BARS[t].toString():""}},{key:"correctIndex",value:function(t,e){if(e===u.SET_A){var n=t.shift();return n<32?n+64:n-32}return e===u.SET_B?t.shift()-32:10*(t.shift()-48)+t.shift()-48}},{key:"next",value:function(t,n,r){if(!t.length)return{result:"",checksum:0};var o=void 0,i=void 0;if(t[0]>=200){i=t.shift()-105;var a=u.SWAP[i];void 0!==a?o=e.next(t,n+1,a):(r!==u.SET_A&&r!==u.SET_B||i!==u.SHIFT||(t[0]=r===u.SET_A?t[0]>95?t[0]-96:t[0]:t[0]<32?t[0]+96:t[0]),o=e.next(t,n+1,r))}else i=e.correctIndex(t,r),o=e.next(t,n+1,r);var s=i*n;return{result:e.getBar(i)+o.result,checksum:s+o.checksum}}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=Object.assign||function(t){for(var e=1;e<arguments.length;e++){var n=arguments[e];for(var r in n)Object.prototype.hasOwnProperty.call(n,r)&&(t[r]=n[r])}return t};e.default=function(t,e){return r({},t,e)}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=function(t){var e=["width","height","textMargin","fontSize","margin","marginTop","marginBottom","marginLeft","marginRight"];for(var n in e)e.hasOwnProperty(n)&&(n=e[n],"string"==typeof t[n]&&(t[n]=parseInt(t[n],10)));"string"==typeof t.displayValue&&(t.displayValue="false"!=t.displayValue);return t}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r={width:2,height:100,format:"auto",displayValue:!0,fontOptions:"",font:"monospace",text:void 0,textAlign:"center",textPosition:"bottom",textMargin:2,fontSize:20,background:"#ffffff",lineColor:"#000000",margin:10,marginTop:void 0,marginBottom:void 0,marginLeft:void 0,marginRight:void 0,valid:function(){}};e.default=r},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.getTotalWidthOfEncodings=e.calculateEncodingAttributes=e.getBarcodePadding=e.getEncodingHeight=e.getMaximumHeightOfEncodings=void 0;var r,o=n(2),i=(r=o)&&r.__esModule?r:{default:r};function a(t,e){return e.height+(e.displayValue&&t.text.length>0?e.fontSize+e.textMargin:0)+e.marginTop+e.marginBottom}function u(t,e,n){if(n.displayValue&&e<t){if("center"==n.textAlign)return Math.floor((t-e)/2);if("left"==n.textAlign)return 0;if("right"==n.textAlign)return Math.floor(t-e)}return 0}function s(t,e,n){var r;if(n)r=n;else{if("undefined"==typeof document)return 0;r=document.createElement("canvas").getContext("2d")}r.font=e.fontOptions+" "+e.fontSize+"px "+e.font;var o=r.measureText(t);return o?o.width:0}e.getMaximumHeightOfEncodings=function(t){for(var e=0,n=0;n<t.length;n++)t[n].height>e&&(e=t[n].height);return e},e.getEncodingHeight=a,e.getBarcodePadding=u,e.calculateEncodingAttributes=function(t,e,n){for(var r=0;r<t.length;r++){var o,f=t[r],c=(0,i.default)(e,f.options);o=c.displayValue?s(f.text,c,n):0;var l=f.data.length*c.width;f.width=Math.ceil(Math.max(o,l)),f.height=a(f,c),f.barcodePadding=u(o,l,c)}},e.getTotalWidthOfEncodings=function(t){for(var e=0,n=0;n<t.length;n++)e+=t[n].width;return e}},function(t,e,n){"use strict";function r(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}function o(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}function i(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}Object.defineProperty(e,"__esModule",{value:!0});var a=function(t){function e(t,n){r(this,e);var i=o(this,(e.__proto__||Object.getPrototypeOf(e)).call(this));return i.name="InvalidInputException",i.symbology=t,i.input=n,i.message='"'+i.input+'" is not a valid input for '+i.symbology,i}return i(e,Error),e}(),u=function(t){function e(){r(this,e);var t=o(this,(e.__proto__||Object.getPrototypeOf(e)).call(this));return t.name="InvalidElementException",t.message="Not supported type to render on",t}return i(e,Error),e}(),s=function(t){function e(){r(this,e);var t=o(this,(e.__proto__||Object.getPrototypeOf(e)).call(this));return t.name="NoElementException",t.message="No element to render on.",t}return i(e,Error),e}();e.InvalidInputException=a,e.InvalidElementException=u,e.NoElementException=s},function(t,e,n){"use strict";var r=d(n(8)),o=d(n(2)),i=d(n(16)),a=d(n(17)),u=d(n(18)),s=d(n(3)),f=d(n(24)),c=n(6),l=d(n(4));function d(t){return t&&t.__esModule?t:{default:t}}var p=function(){},h=function(t,e,n){var r=new p;if(void 0===t)throw Error("No element to render on was provided.");return r._renderProperties=(0,u.default)(t),r._encodings=[],r._options=l.default,r._errorHandler=new f.default(r),void 0!==e&&((n=n||{}).format||(n.format=b()),r.options(n)[n.format](e,n).render()),r};for(var v in h.getModule=function(t){return r.default[t]},r.default)r.default.hasOwnProperty(v)&&g(r.default,v);function g(t,e){p.prototype[e]=p.prototype[e.toUpperCase()]=p.prototype[e.toLowerCase()]=function(n,r){var i=this;return i._errorHandler.wrapBarcodeCall((function(){r.text=void 0===r.text?void 0:""+r.text;var a=(0,o.default)(i._options,r);a=(0,s.default)(a);var u=t[e],f=y(n,u,a);return i._encodings.push(f),i}))}}function y(t,e,n){var r=new e(t=""+t,n);if(!r.valid())throw new c.InvalidInputException(r.constructor.name,t);var a=r.encode();a=(0,i.default)(a);for(var u=0;u<a.length;u++)a[u].options=(0,o.default)(n,a[u].options);return a}function b(){return r.default.CODE128?"CODE128":Object.keys(r.default)[0]}function _(t,e,n){e=(0,i.default)(e);for(var r=0;r<e.length;r++)e[r].options=(0,o.default)(n,e[r].options),(0,a.default)(e[r].options);(0,a.default)(n),new(0,t.renderer)(t.element,e,n).render(),t.afterRender&&t.afterRender()}p.prototype.options=function(t){return this._options=(0,o.default)(this._options,t),this},p.prototype.blank=function(t){var e=new Array(t+1).join("0");return this._encodings.push({data:e}),this},p.prototype.init=function(){var t;if(this._renderProperties)for(var e in Array.isArray(this._renderProperties)||(this._renderProperties=[this._renderProperties]),this._renderProperties){t=this._renderProperties[e];var n=(0,o.default)(this._options,t.options);"auto"==n.format&&(n.format=b()),this._errorHandler.wrapBarcodeCall((function(){var e=y(n.value,r.default[n.format.toUpperCase()],n);_(t,e,n)}))}},p.prototype.render=function(){if(!this._renderProperties)throw new c.NoElementException;if(Array.isArray(this._renderProperties))for(var t=0;t<this._renderProperties.length;t++)_(this._renderProperties[t],this._encodings,this._options);else _(this._renderProperties,this._encodings,this._options);return this},p.prototype._defaults=l.default,"undefined"!=typeof window&&(window.JsBarcode=h),"undefined"!=typeof jQuery&&(jQuery.fn.JsBarcode=function(t,e){var n=[];return jQuery(this).each((function(){n.push(this)})),h(n,t,e)}),t.exports=h},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=n(9);e.default={CODE128:r.CODE128,CODE128A:r.CODE128A,CODE128B:r.CODE128B,CODE128C:r.CODE128C}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.CODE128C=e.CODE128B=e.CODE128A=e.CODE128=void 0;var r=u(n(10)),o=u(n(13)),i=u(n(14)),a=u(n(15));function u(t){return t&&t.__esModule?t:{default:t}}e.CODE128=r.default,e.CODE128A=o.default,e.CODE128B=i.default,e.CODE128C=a.default},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=i(n(1)),o=i(n(12));function i(t){return t&&t.__esModule?t:{default:t}}function a(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}var u=function(t){function e(t,n){if(function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),/^[\x00-\x7F\xC8-\xD3]+$/.test(t))var r=a(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,(0,o.default)(t),n));else r=a(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t,n));return a(r)}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),e}(r.default);e.default=u},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});e.default=function t(e,n){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.data=e,this.text=n.text||e,this.options=n}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=n(0),o=function(t){return t.match(new RegExp("^"+r.A_CHARS+"*"))[0].length},i=function(t){return t.match(new RegExp("^"+r.B_CHARS+"*"))[0].length},a=function(t){return t.match(new RegExp("^"+r.C_CHARS+"*"))[0]};function u(t,e){var n=e?r.A_CHARS:r.B_CHARS,o=t.match(new RegExp("^("+n+"+?)(([0-9]{2}){2,})([^0-9]|$)"));if(o)return o[1]+String.fromCharCode(204)+s(t.substring(o[1].length));var i=t.match(new RegExp("^"+n+"+"))[0];return i.length===t.length?t:i+String.fromCharCode(e?205:206)+u(t.substring(i.length),!e)}function s(t){var e=a(t),n=e.length;if(n===t.length)return t;t=t.substring(n);var r=o(t)>=i(t);return e+String.fromCharCode(r?206:205)+u(t,r)}e.default=function(t){var e=void 0;if(a(t).length>=2)e=r.C_START_CHAR+s(t);else{var n=o(t)>i(t);e=(n?r.A_START_CHAR:r.B_START_CHAR)+u(t,n)}return e.replace(/[\xCD\xCE]([^])[\xCD\xCE]/,(function(t,e){return String.fromCharCode(203)+e}))}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(1),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,u.A_START_CHAR+t,n))}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return new RegExp("^"+u.A_CHARS+"+$").test(this.data)}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(1),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,u.B_START_CHAR+t,n))}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return new RegExp("^"+u.B_CHARS+"+$").test(this.data)}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(1),a=(r=i)&&r.__esModule?r:{default:r},u=n(0);var s=function(t){function e(t,n){return function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,e),function(t,e){if(!t)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return!e||"object"!=typeof e&&"function"!=typeof e?t:e}(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,u.C_START_CHAR+t,n))}return function(t,e){if("function"!=typeof e&&null!==e)throw new TypeError("Super expression must either be null or a function, not "+typeof e);t.prototype=Object.create(e&&e.prototype,{constructor:{value:t,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(t,e):t.__proto__=e)}(e,t),o(e,[{key:"valid",value:function(){return new RegExp("^"+u.C_CHARS+"+$").test(this.data)}}]),e}(a.default);e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=function(t){var e=[];return function t(n){if(Array.isArray(n))for(var r=0;r<n.length;r++)t(n[r]);else n.text=n.text||"",n.data=n.data||"",e.push(n)}(t),e}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0}),e.default=function(t){return t.marginTop=t.marginTop||t.margin,t.marginBottom=t.marginBottom||t.margin,t.marginRight=t.marginRight||t.margin,t.marginLeft=t.marginLeft||t.margin,t}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(t){return typeof t}:function(t){return t&&"function"==typeof Symbol&&t.constructor===Symbol&&t!==Symbol.prototype?"symbol":typeof t},o=u(n(19)),i=u(n(20)),a=n(6);function u(t){return t&&t.__esModule?t:{default:t}}function s(t){if("string"==typeof t)return function(t){var e=document.querySelectorAll(t);if(0===e.length)return;for(var n=[],r=0;r<e.length;r++)n.push(s(e[r]));return n}(t);if(Array.isArray(t)){for(var e=[],n=0;n<t.length;n++)e.push(s(t[n]));return e}if("undefined"!=typeof HTMLCanvasElement&&t instanceof HTMLImageElement)return u=t,{element:f=document.createElement("canvas"),options:(0,o.default)(u),renderer:i.default.CanvasRenderer,afterRender:function(){u.setAttribute("src",f.toDataURL())}};if(t&&t.nodeName&&"svg"===t.nodeName.toLowerCase()||"undefined"!=typeof SVGElement&&t instanceof SVGElement)return{element:t,options:(0,o.default)(t),renderer:i.default.SVGRenderer};if("undefined"!=typeof HTMLCanvasElement&&t instanceof HTMLCanvasElement)return{element:t,options:(0,o.default)(t),renderer:i.default.CanvasRenderer};if(t&&t.getContext)return{element:t,renderer:i.default.CanvasRenderer};if(t&&"object"===(void 0===t?"undefined":r(t))&&!t.nodeName)return{element:t,renderer:i.default.ObjectRenderer};throw new a.InvalidElementException;var u,f}e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=i(n(3)),o=i(n(4));function i(t){return t&&t.__esModule?t:{default:t}}e.default=function(t){var e={};for(var n in o.default)o.default.hasOwnProperty(n)&&(t.hasAttribute("jsbarcode-"+n.toLowerCase())&&(e[n]=t.getAttribute("jsbarcode-"+n.toLowerCase())),t.hasAttribute("data-"+n.toLowerCase())&&(e[n]=t.getAttribute("data-"+n.toLowerCase())));return e.value=t.getAttribute("jsbarcode-value")||t.getAttribute("data-value"),e=(0,r.default)(e)}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=a(n(21)),o=a(n(22)),i=a(n(23));function a(t){return t&&t.__esModule?t:{default:t}}e.default={CanvasRenderer:r.default,SVGRenderer:o.default,ObjectRenderer:i.default}},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(2),a=(r=i)&&r.__esModule?r:{default:r},u=n(5);var s=function(){function t(e,n,r){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.canvas=e,this.encodings=n,this.options=r}return o(t,[{key:"render",value:function(){if(!this.canvas.getContext)throw new Error("The browser does not support canvas.");this.prepareCanvas();for(var t=0;t<this.encodings.length;t++){var e=(0,a.default)(this.options,this.encodings[t].options);this.drawCanvasBarcode(e,this.encodings[t]),this.drawCanvasText(e,this.encodings[t]),this.moveCanvasDrawing(this.encodings[t])}this.restoreCanvas()}},{key:"prepareCanvas",value:function(){var t=this.canvas.getContext("2d");t.save(),(0,u.calculateEncodingAttributes)(this.encodings,this.options,t);var e=(0,u.getTotalWidthOfEncodings)(this.encodings),n=(0,u.getMaximumHeightOfEncodings)(this.encodings);this.canvas.width=e+this.options.marginLeft+this.options.marginRight,this.canvas.height=n,t.clearRect(0,0,this.canvas.width,this.canvas.height),this.options.background&&(t.fillStyle=this.options.background,t.fillRect(0,0,this.canvas.width,this.canvas.height)),t.translate(this.options.marginLeft,0)}},{key:"drawCanvasBarcode",value:function(t,e){var n,r=this.canvas.getContext("2d"),o=e.data;n="top"==t.textPosition?t.marginTop+t.fontSize+t.textMargin:t.marginTop,r.fillStyle=t.lineColor;for(var i=0;i<o.length;i++){var a=i*t.width+e.barcodePadding;"1"===o[i]?r.fillRect(a,n,t.width,t.height):o[i]&&r.fillRect(a,n,t.width,t.height*o[i])}}},{key:"drawCanvasText",value:function(t,e){var n,r,o=this.canvas.getContext("2d"),i=t.fontOptions+" "+t.fontSize+"px "+t.font;t.displayValue&&(r="top"==t.textPosition?t.marginTop+t.fontSize-t.textMargin:t.height+t.textMargin+t.marginTop+t.fontSize,o.font=i,"left"==t.textAlign||e.barcodePadding>0?(n=0,o.textAlign="left"):"right"==t.textAlign?(n=e.width-1,o.textAlign="right"):(n=e.width/2,o.textAlign="center"),o.fillText(e.text,n,r))}},{key:"moveCanvasDrawing",value:function(t){this.canvas.getContext("2d").translate(t.width,0)}},{key:"restoreCanvas",value:function(){this.canvas.getContext("2d").restore()}}]),t}();e.default=s},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r,o=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}(),i=n(2),a=(r=i)&&r.__esModule?r:{default:r},u=n(5);var s="http://www.w3.org/2000/svg",f=function(){function t(e,n,r){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.svg=e,this.encodings=n,this.options=r,this.document=r.xmlDocument||document}return o(t,[{key:"render",value:function(){var t=this.options.marginLeft;this.prepareSVG();for(var e=0;e<this.encodings.length;e++){var n=this.encodings[e],r=(0,a.default)(this.options,n.options),o=this.createGroup(t,r.marginTop,this.svg);this.setGroupOptions(o,r),this.drawSvgBarcode(o,r,n),this.drawSVGText(o,r,n),t+=n.width}}},{key:"prepareSVG",value:function(){for(;this.svg.firstChild;)this.svg.removeChild(this.svg.firstChild);(0,u.calculateEncodingAttributes)(this.encodings,this.options);var t=(0,u.getTotalWidthOfEncodings)(this.encodings),e=(0,u.getMaximumHeightOfEncodings)(this.encodings),n=t+this.options.marginLeft+this.options.marginRight;this.setSvgAttributes(n,e),this.options.background&&this.drawRect(0,0,n,e,this.svg).setAttribute("style","fill:"+this.options.background+";")}},{key:"drawSvgBarcode",value:function(t,e,n){var r,o=n.data;r="top"==e.textPosition?e.fontSize+e.textMargin:0;for(var i=0,a=0,u=0;u<o.length;u++)a=u*e.width+n.barcodePadding,"1"===o[u]?i++:i>0&&(this.drawRect(a-e.width*i,r,e.width*i,e.height,t),i=0);i>0&&this.drawRect(a-e.width*(i-1),r,e.width*i,e.height,t)}},{key:"drawSVGText",value:function(t,e,n){var r,o,i=this.document.createElementNS(s,"text");e.displayValue&&(i.setAttribute("style","font:"+e.fontOptions+" "+e.fontSize+"px "+e.font),o="top"==e.textPosition?e.fontSize-e.textMargin:e.height+e.textMargin+e.fontSize,"left"==e.textAlign||n.barcodePadding>0?(r=0,i.setAttribute("text-anchor","start")):"right"==e.textAlign?(r=n.width-1,i.setAttribute("text-anchor","end")):(r=n.width/2,i.setAttribute("text-anchor","middle")),i.setAttribute("x",r),i.setAttribute("y",o),i.appendChild(this.document.createTextNode(n.text)),t.appendChild(i))}},{key:"setSvgAttributes",value:function(t,e){var n=this.svg;n.setAttribute("width",t+"px"),n.setAttribute("height",e+"px"),n.setAttribute("x","0px"),n.setAttribute("y","0px"),n.setAttribute("viewBox","0 0 "+t+" "+e),n.setAttribute("xmlns",s),n.setAttribute("version","1.1"),n.setAttribute("style","transform: translate(0,0)")}},{key:"createGroup",value:function(t,e,n){var r=this.document.createElementNS(s,"g");return r.setAttribute("transform","translate("+t+", "+e+")"),n.appendChild(r),r}},{key:"setGroupOptions",value:function(t,e){t.setAttribute("style","fill:"+e.lineColor+";")}},{key:"drawRect",value:function(t,e,n,r,o){var i=this.document.createElementNS(s,"rect");return i.setAttribute("x",t),i.setAttribute("y",e),i.setAttribute("width",n),i.setAttribute("height",r),o.appendChild(i),i}}]),t}();e.default=f},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}();var o=function(){function t(e,n,r){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.object=e,this.encodings=n,this.options=r}return r(t,[{key:"render",value:function(){this.object.encodings=this.encodings}}]),t}();e.default=o},function(t,e,n){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var r=function(){function t(t,e){for(var n=0;n<e.length;n++){var r=e[n];r.enumerable=r.enumerable||!1,r.configurable=!0,"value"in r&&(r.writable=!0),Object.defineProperty(t,r.key,r)}}return function(e,n,r){return n&&t(e.prototype,n),r&&t(e,r),e}}();var o=function(){function t(e){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.api=e}return r(t,[{key:"handleCatch",value:function(t){if("InvalidInputException"!==t.name)throw t;if(this.api._options.valid===this.api._defaults.valid)throw t.message;this.api._options.valid(!1),this.api.render=function(){}}},{key:"wrapBarcodeCall",value:function(t){try{var e=t.apply(void 0,arguments);return this.api._options.valid(!0),e}catch(t){return this.handleCatch(t),this.api}}}]),t}();e.default=o}]);
+;
 /* Japan Kade — Electric & Installment Manager */
 (() => {
   const STORAGE_KEY = 'japan_kade_db_v1';
   const SNAPSHOT_KEY = 'japan_kade_daily_snapshots_v1';
+  const DEFAULT_CLOUD_URL = 'https://japankade-api.japankade.workers.dev';
+  const CLOUD_URL_KEY = 'japan_kade_cloud_url_v1';
+  const AUTH_TOKEN_KEY = 'japan_kade_auth_token_v1';
+  const SYNC_COLLECTIONS = ['items', 'customers', 'contracts', 'payments', 'activities', 'systemLogs'];
   const DEMO_IDS = {
     items: ['itm_1', 'itm_2', 'itm_3', 'itm_4', 'itm_5'],
     customers: ['cus_1', 'cus_2', 'cus_3', 'cus_4', 'cus_5'],
@@ -20,7 +28,7 @@
       navInventory: 'Electric Items',
       navCustomers: 'Customers & NIC',
       navReports: 'Reports (PDF / Excel)',
-      navSettings: 'Backup & Settings',
+      navSettings: 'Access, Cloud & Backup',
       todayDateLabel: 'Today',
       globalSearchPlaceholder: 'Search customer, NIC, card code, tracking code...',
       newSaleBtn: 'New Installment',
@@ -59,7 +67,7 @@
       navInventory: 'විදුලි බඩු තොගය',
       navCustomers: 'පාරිභෝගිකයින් & NIC',
       navReports: 'වාර්තා (PDF / Excel)',
-      navSettings: 'බැකප් සහ සැකසුම්',
+      navSettings: 'පිවිසුම්, Cloud සහ බැකප්',
       todayDateLabel: 'අද දිනය',
       globalSearchPlaceholder: 'නම, NIC, කාඩ් අංකය, භාණ්ඩ කේතය...',
       newSaleBtn: 'නව වාරික විකුණුමක්',
@@ -174,11 +182,11 @@
   const esc = (str) => String(str ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   const AVATAR_GRADIENTS = [
+    'linear-gradient(135deg, #669bbc, #1d4466)',
     'linear-gradient(135deg, #10b981, #059669)',
-    'linear-gradient(135deg, #0ea5e9, #0d9488)',
-    'linear-gradient(135deg, #1e293b, #0f766e)',
+    'linear-gradient(135deg, #8ab6d2, #3b6e91)',
     'linear-gradient(135deg, #f59e0b, #d97706)',
-    'linear-gradient(135deg, #0284c7, #0369a1)',
+    'linear-gradient(135deg, #3b6e91, #1d4466)',
   ];
 
   function avatarBadge(name = '?') {
@@ -294,6 +302,32 @@
     };
   }
 
+  function createEmptyDB() {
+    return {
+      settings: {
+        bizName: 'Japan Kade',
+        bizAddress: 'Sri Lanka',
+        bizPhone: '0770000000',
+        defaultRate: 4,
+        currency: 'Rs.',
+        theme: 'light',
+        lang: 'en',
+        adminPassword: '1234',
+        demoActive: false,
+        autoBackupEnabled: true,
+        lastAutoBackupDate: '',
+        reminderTime: '09:00',
+        idleLockMinutes: 5,
+      },
+      items: [],
+      customers: [],
+      contracts: [],
+      payments: [],
+      activities: [],
+      systemLogs: [],
+    };
+  }
+
   function normalizeDB(raw) {
     const data = raw && typeof raw === 'object' ? raw : createDemoData();
     const s = data.settings && typeof data.settings === 'object' ? data.settings : {};
@@ -302,6 +336,7 @@
     if (!Array.isArray(data.contracts)) data.contracts = [];
     if (!Array.isArray(data.payments)) data.payments = [];
     if (!Array.isArray(data.activities)) data.activities = [];
+    if (!Array.isArray(data.invoices)) data.invoices = [];
 
     let demoActive = typeof s.demoActive === 'boolean' ? s.demoActive : null;
     if (demoActive === null) {
@@ -332,6 +367,8 @@
       demoActive: Boolean(demoActive),
       autoBackupEnabled: s.autoBackupEnabled !== false,
       lastAutoBackupDate: String(s.lastAutoBackupDate || ''),
+      reminderTime: String(s.reminderTime || '09:00'),
+      idleLockMinutes: Number.isFinite(Number(s.idleLockMinutes)) ? Number(s.idleLockMinutes) : 5,
     };
 
     if (!Array.isArray(data.systemLogs)) {
@@ -375,9 +412,359 @@
     return true;
   }
 
+  // Cloud Auth & D1 Sync State
+  const cloudState = {
+    mode: 'loading', // 'loading' | 'cloud' | 'offline'
+    initialized: false,
+    url: getStoredCloudUrl(),
+    user: null,
+    lockedUserId: null,
+    revision: 0,
+    updatedAt: null,
+    updatedBy: null,
+    users: [],
+    authLogs: [],
+    cloudBackups: [],
+    syncStatus: 'idle', // 'idle' | 'synced' | 'syncing' | 'error' | 'offline'
+    syncError: '',
+    lastSyncedSnapshot: null,
+    pendingDirty: false,
+  };
+
+  let syncQueue = Promise.resolve();
+  let isSyncInFlight = false;
+  let migrationPromptShown = false;
+
+  function getStoredCloudUrl() {
+    try {
+      const saved = localStorage.getItem(CLOUD_URL_KEY);
+      return (saved || DEFAULT_CLOUD_URL).trim().replace(/\/+$/, '');
+    } catch {
+      return DEFAULT_CLOUD_URL;
+    }
+  }
+
+  function setStoredCloudUrl(url) {
+    const clean = String(url || DEFAULT_CLOUD_URL).trim().replace(/\/+$/, '') || DEFAULT_CLOUD_URL;
+    localStorage.setItem(CLOUD_URL_KEY, clean);
+    cloudState.url = clean;
+    return clean;
+  }
+
+  function getAuthToken() {
+    try {
+      return localStorage.getItem(AUTH_TOKEN_KEY) || sessionStorage.getItem(AUTH_TOKEN_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function setAuthToken(token, remember = true) {
+    try {
+      localStorage.removeItem(AUTH_TOKEN_KEY);
+      sessionStorage.removeItem(AUTH_TOKEN_KEY);
+      if (token) {
+        (remember ? localStorage : sessionStorage).setItem(AUTH_TOKEN_KEY, token);
+      }
+    } catch {
+      // Ignore storage failures
+    }
+  }
+
+  function isCloudAdmin() {
+    return cloudState.mode !== 'cloud' || cloudState.user?.role === 'admin';
+  }
+
+  const BH_TRIAL_DAYS = 30; // 1 month free trial
+  const BH_ADMIN_EMAILS = ['amilaniranjana2@gmail.com', 'amilaniranjana5054@gmail.com'];
+  const BH_ADMIN_WA = '+94712150561';
+
+  function isActualAdmin() {
+    if (cloudState.mode === 'cloud' && cloudState.user) {
+      return cloudState.user.role === 'admin' || BH_ADMIN_EMAILS.includes((cloudState.user.email || '').trim().toLowerCase());
+    }
+    return false;
+  }
+
+  function getSubAccountKey() {
+    if (cloudState.mode === 'cloud' && cloudState.user?.email) {
+      return cloudState.user.email.trim().toLowerCase();
+    }
+    return 'local_client';
+  }
+
+  function getAllSubRecords() {
+    let map = {};
+    try { map = JSON.parse(localStorage.getItem('bh_sub_records') || '{}'); } catch { map = {}; }
+    if (db.settings?.subscriptions && typeof db.settings.subscriptions === 'object') {
+      map = { ...map, ...db.settings.subscriptions };
+    }
+    return map;
+  }
+
+  function saveSubRecord(key, rec) {
+    const map = getAllSubRecords();
+    map[key] = rec;
+    localStorage.setItem('bh_sub_records', JSON.stringify(map));
+    if (!db.settings.subscriptions || typeof db.settings.subscriptions !== 'object') db.settings.subscriptions = {};
+    db.settings.subscriptions[key] = rec;
+    saveDB();
+  }
+
+  function ensureUserSubscription(key = getSubAccountKey()) {
+    const map = getAllSubRecords();
+    if (map[key]) return map[key];
+    const now = Date.now();
+    const rec = {
+      plan: 'trial',
+      status: 'active',
+      startedAt: new Date(now).toISOString(),
+      expiresAt: new Date(now + BH_TRIAL_DAYS * 86400000).toISOString(),
+    };
+    saveSubRecord(key, rec);
+    return rec;
+  }
+
+  function getSubscriptionMeta(key = getSubAccountKey()) {
+    if (isActualAdmin()) {
+      return { active: true, plan: 'admin', status: 'active', label: '👑 Admin', cls: 'is-admin', daysLeft: 9999 };
+    }
+    const sub = ensureUserSubscription(key);
+    const now = Date.now();
+    const expMs = sub.expiresAt ? new Date(sub.expiresAt).getTime() : 0;
+    const daysLeft = expMs > 0 ? Math.max(0, Math.ceil((expMs - now) / 86400000)) : 0;
+    if (sub.status === 'suspended') {
+      return { active: false, plan: sub.plan, status: 'suspended', label: 'Suspended', cls: 'is-expired', daysLeft: 0 };
+    }
+    if (sub.status !== 'active' || expMs <= now) {
+      return { active: false, plan: sub.plan, status: 'expired', label: sub.plan === 'trial' ? 'Trial Expired' : 'Plan Expired', cls: 'is-expired', daysLeft: 0 };
+    }
+    const planLabel = sub.plan === 'yearly' ? 'Yearly' : sub.plan === 'monthly' ? 'Monthly' : '1-Month Trial';
+    return { active: true, plan: sub.plan, status: 'active', label: `${planLabel} · ${daysLeft}d left`, cls: '', daysLeft };
+  }
+
+  function syncSubscriptionUI() {
+    const admin = isActualAdmin();
+    const pill = document.getElementById('bhSubPill');
+    const gate = document.getElementById('bhSubGate');
+    const sysBtn = document.getElementById('systemLogReportBtn');
+    const userMgmtCard = document.getElementById('userManagementCard');
+    const clearBtn = document.getElementById('clearAllDataBtn');
+    const loadDemoBtn = document.getElementById('loadDemoBtn');
+
+    // Strictly hide Admin Panel & audit/danger controls from non-admin clients
+    if (sysBtn) sysBtn.style.display = admin ? 'grid' : 'none';
+    if (userMgmtCard) userMgmtCard.style.display = admin ? 'block' : 'none';
+    if (clearBtn) clearBtn.style.display = admin ? 'inline-flex' : 'none';
+    if (loadDemoBtn) loadDemoBtn.style.display = admin ? 'inline-flex' : 'none';
+
+    const meta = getSubscriptionMeta();
+    if (pill) {
+      const unlocked = !document.body.classList.contains('auth-locked');
+      pill.style.display = unlocked ? 'inline-flex' : 'none';
+      pill.textContent = meta.label;
+      pill.className = `sub-status-pill ${meta.cls}`.trim();
+    }
+
+    if (gate) {
+      const shouldShowGate = !document.body.classList.contains('auth-locked') && !admin && !meta.active;
+      gate.style.display = shouldShowGate ? 'flex' : 'none';
+      if (shouldShowGate) {
+        const badge = document.getElementById('bhSubGateBadge');
+        const acct = document.getElementById('bhSubGateAccount');
+        const title = document.getElementById('bhSubGateTitle');
+        const desc = document.getElementById('bhSubGateDesc');
+        if (badge) badge.textContent = meta.label;
+        if (acct) acct.textContent = `${db.settings?.bizName || 'Business Hub'} (${getSubAccountKey()})`;
+        if (title) title.textContent = meta.status === 'suspended' ? 'Account Suspended — Contact Admin' : 'Activate Your Business Hub Plan';
+        if (desc) {
+          desc.textContent = meta.status === 'suspended'
+            ? 'Your access has been paused by the administrator. Please contact support on WhatsApp.'
+            : 'Your 1-month free trial or subscription period has ended. Choose Monthly or Yearly below to continue.';
+        }
+      }
+    }
+  }
+
+  function requestSubscriptionPlan(planLabel) {
+    const biz = db.settings?.bizName || 'Business Hub';
+    const acct = getSubAccountKey();
+    const msg = `Hi Business Hub Admin,\nI would like to activate *${planLabel}*.\nBusiness: ${biz}\nAccount: ${acct}\nPlease share payment details.`;
+    window.open(`https://wa.me/${BH_ADMIN_WA.replace(/\D/g, '')}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  }
+
+  function openSubscriptionModal() {
+    const meta = getSubscriptionMeta();
+    const sub = ensureUserSubscription();
+    const expStr = sub.expiresAt ? new Date(sub.expiresAt).toLocaleDateString() : '-';
+    openModal('Subscription & Plans — Business Hub', `
+      <div class="form-stack">
+        <div class="calc-preview">
+          <div>Current Plan: <strong>${esc(meta.label)}</strong></div>
+          <div>Business: <strong>${esc(db.settings?.bizName || 'Business Hub')}</strong></div>
+          <div>Free Trial Period: <strong>1 Month (30 Days)</strong></div>
+          <div>Valid Until: <strong>${isActualAdmin() ? 'Unlimited (Admin)' : esc(expStr)}</strong></div>
+        </div>
+        <div class="bh-plans-grid" style="margin-bottom:4px;">
+          <div class="bh-plan-box">
+            <span class="bh-plan-tag">Monthly Plan</span>
+            <div class="bh-plan-price">Rs. 1,500 <small>/ month</small></div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="app.requestSubscriptionPlan('Monthly (Rs. 1,500 / month)')">Choose Monthly →</button>
+          </div>
+          <div class="bh-plan-box is-featured">
+            <span class="bh-plan-tag">Yearly Plan · Best Value</span>
+            <div class="bh-plan-price">Rs. 15,000 <small>/ year</small></div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="app.requestSubscriptionPlan('Yearly (Rs. 15,000 / year)')">Choose Yearly →</button>
+          </div>
+        </div>
+      </div>
+    `);
+  }
+
+  function adminSetSubscription(emailKey, plan) {
+    if (!isActualAdmin()) return;
+    const now = Date.now();
+    let rec;
+    if (plan === 'suspended') {
+      const prev = ensureUserSubscription(emailKey);
+      rec = { ...prev, status: 'suspended' };
+    } else {
+      const days = plan === 'yearly' ? 365 : plan === 'monthly' ? 30 : BH_TRIAL_DAYS;
+      rec = {
+        plan,
+        status: 'active',
+        startedAt: new Date(now).toISOString(),
+        expiresAt: new Date(now + days * 86400000).toISOString(),
+      };
+    }
+    saveSubRecord(emailKey, rec);
+    renderSettings();
+    syncSubscriptionUI();
+    toast(`Updated ${emailKey} -> ${plan}`);
+  }
+
+  async function apiFetch(path, options = {}) {
+    const url = `${cloudState.url}${path}`;
+    const headers = { ...(options.headers || {}) };
+    if (options.body !== undefined && !headers['Content-Type']) {
+      headers['Content-Type'] = 'application/json';
+    }
+    const token = getAuthToken();
+    if (token && !headers.Authorization) {
+      headers.Authorization = `Bearer ${token}`;
+    }
+    const res = await fetch(url, { ...options, headers });
+    let data = {};
+    try {
+      data = await res.json();
+    } catch {
+      data = {};
+    }
+    if (!res.ok) {
+      const err = new Error(data.error || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.data = data;
+      throw err;
+    }
+    return data;
+  }
+
+  function sanitizeCloudSettings(settingsObj) {
+    const copy = { ...(settingsObj || {}) };
+    delete copy.adminPassword;
+    return copy;
+  }
+
+  function captureSnapshot(dbObj) {
+    const collections = {};
+    for (const col of SYNC_COLLECTIONS) {
+      const map = new Map();
+      const arr = Array.isArray(dbObj?.[col]) ? dbObj[col] : [];
+      arr.forEach((rec, idx) => {
+        if (!rec || !rec.id) return;
+        map.set(String(rec.id), {
+          sortOrder: idx,
+          record: rec,
+          json: JSON.stringify(rec),
+        });
+      });
+      collections[col] = map;
+    }
+    return {
+      settingsJson: JSON.stringify(sanitizeCloudSettings(dbObj?.settings)),
+      collections,
+    };
+  }
+
+  function computeSyncDiff(prevSnap, nextSnap) {
+    const upserts = [];
+    const deletes = [];
+    for (const col of SYNC_COLLECTIONS) {
+      const prevMap = prevSnap?.collections?.[col] || new Map();
+      const nextMap = nextSnap.collections[col];
+      for (const [id, entry] of nextMap.entries()) {
+        const old = prevMap.get(id);
+        if (!old || old.json !== entry.json || old.sortOrder !== entry.sortOrder) {
+          upserts.push({ collection: col, id, sortOrder: entry.sortOrder, record: entry.record });
+        }
+      }
+      for (const [id, oldEntry] of prevMap.entries()) {
+        if (!nextMap.has(id)) {
+          deletes.push({ collection: col, id, isDemo: Boolean(oldEntry.record?.isDemo) });
+        }
+      }
+    }
+    const settingsChanged = !prevSnap || prevSnap.settingsJson !== nextSnap.settingsJson;
+    return { upserts, deletes, settingsChanged };
+  }
+
+  function updateCloudSyncUI() {
+    const pill = document.getElementById('cloudSyncPill');
+    const dot = document.getElementById('cloudSyncDot');
+    const text = document.getElementById('cloudSyncText');
+    if (pill && dot && text) {
+      dot.className = 'sync-dot';
+      if (cloudState.mode === 'offline') {
+        text.textContent = 'Offline Local';
+      } else if (cloudState.mode === 'loading') {
+        dot.classList.add('syncing');
+        text.textContent = 'Connecting...';
+      } else if (cloudState.syncStatus === 'syncing') {
+        dot.classList.add('syncing');
+        text.textContent = 'Saving...';
+      } else if (cloudState.syncStatus === 'error') {
+        dot.classList.add('error');
+        text.textContent = 'Sync Error';
+      } else {
+        dot.classList.add('synced');
+        text.textContent = `Cloud Synced · #${cloudState.revision}`;
+      }
+    }
+
+    const userCard = document.getElementById('sidebarUserCard');
+    if (userCard) {
+      if (cloudState.mode === 'cloud' && cloudState.user) {
+        userCard.style.display = 'flex';
+        const u = cloudState.user;
+        const av = document.getElementById('sidebarUserAvatar');
+        const nm = document.getElementById('sidebarUserName');
+        const rl = document.getElementById('sidebarUserRole');
+        const em = document.getElementById('sidebarUserEmail');
+        if (av) av.textContent = (u.name || u.email || 'U').trim().charAt(0).toUpperCase();
+        if (nm) nm.textContent = u.name || 'User';
+        if (rl) {
+          rl.textContent = u.role === 'admin' ? 'Admin' : 'Staff';
+          rl.className = `role-pill ${u.role === 'admin' ? '' : 'staff'}`;
+        }
+        if (em) em.textContent = u.email || '';
+      } else {
+        userCard.style.display = 'none';
+      }
+    }
+  }
+
   // State Management
-  let db = normalizeDB(loadDB());
-  saveDB();
+  let db = createEmptyDB();
   let currentView = 'dashboard';
   let dailyFilter = 'all';
   let activityTypeFilter = 'all';
@@ -398,21 +785,173 @@
     }
   }
 
-  function saveDB() {
+  function hasNonDemoLocalRecords() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return null;
+      const parsed = normalizeDB(JSON.parse(raw));
+      if (parsed.settings?.demoActive) return null;
+      const count = (parsed.items?.length || 0) + (parsed.customers?.length || 0) + (parsed.contracts?.length || 0);
+      return count > 0 ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function saveDB(syncOptions = {}) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    if (cloudState.mode === 'cloud' && cloudState.user) {
+      enqueueCloudSync(syncOptions);
+    }
+  }
+
+  function enqueueCloudSync(syncOptions = {}) {
+    cloudState.pendingDirty = true;
+    syncQueue = syncQueue.then(() => performCloudSync(syncOptions)).catch(() => {});
+    return syncQueue;
+  }
+
+  async function performCloudSync({ replaceAll = false, force = false } = {}) {
+    if (cloudState.mode !== 'cloud' || !cloudState.user) return;
+    const nextSnap = captureSnapshot(db);
+    const diff = computeSyncDiff(cloudState.lastSyncedSnapshot, nextSnap);
+    if (!replaceAll && !diff.settingsChanged && diff.upserts.length === 0 && diff.deletes.length === 0) {
+      cloudState.pendingDirty = false;
+      cloudState.syncStatus = 'synced';
+      updateCloudSyncUI();
+      return;
+    }
+
+    isSyncInFlight = true;
+    cloudState.syncStatus = 'syncing';
+    cloudState.syncError = '';
+    updateCloudSyncUI();
+
+    try {
+      const bodyPayload = {
+        baseRevision: cloudState.revision,
+        replaceAll,
+        force,
+      };
+      if (replaceAll) {
+        bodyPayload.db = {
+          settings: sanitizeCloudSettings(db.settings),
+          items: db.items,
+          customers: db.customers,
+          contracts: db.contracts,
+          payments: db.payments,
+          activities: db.activities,
+          systemLogs: db.systemLogs,
+        };
+      } else {
+        if (diff.settingsChanged) bodyPayload.settings = sanitizeCloudSettings(db.settings);
+        bodyPayload.upserts = diff.upserts;
+        bodyPayload.deletes = diff.deletes;
+      }
+
+      const res = await apiFetch('/api/sync', {
+        method: 'POST',
+        body: JSON.stringify(bodyPayload),
+      });
+
+      cloudState.revision = res.revision;
+      cloudState.updatedAt = res.updatedAt;
+      cloudState.updatedBy = res.updatedBy;
+      cloudState.lastSyncedSnapshot = nextSnap;
+      cloudState.pendingDirty = false;
+      cloudState.syncStatus = 'synced';
+      updateCloudSyncUI();
+      if (currentView === 'settings') renderCloudAndAccessSettings();
+    } catch (err) {
+      if (err.status === 401) {
+        handleSessionExpired('Your session has expired. Please sign in again.');
+        return;
+      }
+      if (err.status === 409 && err.data?.conflict && !replaceAll) {
+        try {
+          const fresh = await apiFetch('/api/bootstrap');
+          const serverDb = normalizeDB(fresh.db);
+          const serverSnap = captureSnapshot(serverDb);
+          const serverDiff = computeSyncDiff(cloudState.lastSyncedSnapshot, serverSnap);
+          const serverTouched = new Set([
+            ...serverDiff.upserts.map((x) => `${x.collection}:${x.id}`),
+            ...serverDiff.deletes.map((x) => `${x.collection}:${x.id}`),
+          ]);
+          const localTouched = new Set([
+            ...diff.upserts.map((x) => `${x.collection}:${x.id}`),
+            ...diff.deletes.map((x) => `${x.collection}:${x.id}`),
+          ]);
+          const hasOverlap = [...localTouched].some((k) => serverTouched.has(k));
+
+          if (!hasOverlap && !diff.settingsChanged) {
+            for (const u of diff.upserts) {
+              const arr = serverDb[u.collection];
+              const idx = arr.findIndex((r) => r.id === u.id);
+              if (idx >= 0) arr[idx] = u.record;
+              else arr.unshift(u.record);
+            }
+            for (const d of diff.deletes) {
+              serverDb[d.collection] = serverDb[d.collection].filter((r) => r.id !== d.id);
+            }
+            db = serverDb;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+            cloudState.revision = fresh.revision;
+            cloudState.lastSyncedSnapshot = serverSnap;
+            const retrySnap = captureSnapshot(db);
+            const retryDiff = computeSyncDiff(serverSnap, retrySnap);
+            const retryRes = await apiFetch('/api/sync', {
+              method: 'POST',
+              body: JSON.stringify({
+                baseRevision: fresh.revision,
+                replaceAll: false,
+                force: false,
+                upserts: retryDiff.upserts,
+                deletes: retryDiff.deletes,
+              }),
+            });
+            cloudState.revision = retryRes.revision;
+            cloudState.updatedAt = retryRes.updatedAt;
+            cloudState.updatedBy = retryRes.updatedBy;
+            cloudState.lastSyncedSnapshot = retrySnap;
+            cloudState.pendingDirty = false;
+            cloudState.syncStatus = 'synced';
+            updateCloudSyncUI();
+            renderAll();
+            toast('Merged latest updates from another device!');
+            return;
+          }
+
+          applyBootstrapPayload(fresh);
+          toast('Another device updated the same record. Reloaded latest cloud data.');
+          return;
+        } catch (mergeErr) {
+          cloudState.syncStatus = 'error';
+          cloudState.syncError = mergeErr.message;
+        }
+      } else {
+        cloudState.syncStatus = 'error';
+        cloudState.syncError = err.message || 'Cloud sync failed';
+        toast(`Cloud sync error: ${cloudState.syncError}`);
+      }
+      updateCloudSyncUI();
+      if (currentView === 'settings') renderCloudAndAccessSettings();
+    } finally {
+      isSyncInFlight = false;
+    }
   }
 
   function logSystem(category, action, detail, amount = null, dateOverride = null) {
     if (!Array.isArray(db.systemLogs)) db.systemLogs = [];
     const now = new Date();
     const time = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    const actorTag = cloudState.mode === 'cloud' && cloudState.user ? ` [${cloudState.user.email}]` : '';
     db.systemLogs.unshift({
       id: uid('log'),
       category,
       date: dateOverride || todayISO(),
       time,
       action,
-      detail,
+      detail: `${detail || ''}${actorTag}`,
       amount,
     });
   }
@@ -516,33 +1055,69 @@
     document.body.classList.remove('printing-modal');
   }
 
-  // Admin Password Verification Modal
+  // Admin Password Verification Modal (Cloud PBKDF2 or Local Offline PIN)
   function requireAdminPassword(title, desc, extraHtml, onVerified, submitLabel = 'Confirm & Delete', submitClass = 'btn-danger-outline') {
+    const inCloud = cloudState.mode === 'cloud' && cloudState.user;
+    if (inCloud && cloudState.user.role !== 'admin') {
+      toast(`Admin access required. Signed in as Staff (${cloudState.user.email}).`);
+      return;
+    }
+
     const currentPwd = String(db.settings?.adminPassword || '1234');
+    const pwdLabel = inCloud
+      ? `Admin Account Password (${esc(cloudState.user.email)}) *`
+      : 'Local Security PIN *';
+    const pwdPlaceholder = inCloud
+      ? 'Enter your Admin login password'
+      : 'Enter local security PIN (default: 1234)';
+
     openModal(`🔐 ${title}`, `
       <form id="adminPwdGateForm" class="form-stack">
         <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.45;">${desc}</p>
         ${extraHtml || ''}
         <div class="form-group">
-          <label>Admin Password *</label>
-          <input type="password" id="gateAdminPwd" required placeholder="Enter admin password (default: 1234)" autocomplete="off" />
+          <label>${pwdLabel}</label>
+          <input type="password" id="gateAdminPwd" required placeholder="${pwdPlaceholder}" autocomplete="current-password" />
         </div>
         <div id="gatePwdErr" style="color:var(--danger);font-size:0.82rem;font-weight:600;display:none;"></div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-outline" style="flex:1;" onclick="document.getElementById('modalCloseBtn').click()">Cancel</button>
-          <button type="submit" class="btn ${submitClass}" style="flex:1;">${submitLabel}</button>
+          <button type="submit" class="btn ${submitClass}" id="gateSubmitBtn" style="flex:1;">${submitLabel}</button>
         </div>
       </form>
     `, (body) => {
       const inp = body.querySelector('#gateAdminPwd');
       const errEl = body.querySelector('#gatePwdErr');
+      const subBtn = body.querySelector('#gateSubmitBtn');
       setTimeout(() => inp.focus(), 50);
-      body.querySelector('#adminPwdGateForm').addEventListener('submit', (e) => {
+      body.querySelector('#adminPwdGateForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        errEl.style.display = 'none';
+
+        if (inCloud) {
+          subBtn.disabled = true;
+          const origLabel = subBtn.textContent;
+          subBtn.textContent = 'Verifying...';
+          try {
+            await apiFetch('/api/auth/verify-password', {
+              method: 'POST',
+              body: JSON.stringify({ password: inp.value, requireAdmin: true, context: title }),
+            });
+            closeModal();
+            onVerified(body);
+          } catch (err) {
+            errEl.textContent = err.message || 'Incorrect Admin Password! Please try again.';
+            errEl.style.display = 'block';
+            subBtn.disabled = false;
+            subBtn.textContent = origLabel;
+          }
+          return;
+        }
+
         if (inp.value !== currentPwd) {
-          errEl.textContent = 'Incorrect Admin Password! Please try again.';
+          errEl.textContent = 'Incorrect Local Security PIN! Please try again.';
           errEl.style.display = 'block';
-          logSystem('security', 'Failed Admin Password Attempt', title);
+          logSystem('security', 'Failed Local PIN Attempt', title);
           saveDB();
           return;
         }
@@ -622,45 +1197,69 @@
   }
 
   function openRestoreBackupModal() {
+    const inCloud = cloudState.mode === 'cloud' && cloudState.user;
+    if (inCloud && cloudState.user.role !== 'admin') {
+      toast('Only Admin accounts can restore backups.');
+      return;
+    }
     const currentPwd = String(db.settings?.adminPassword || '1234');
     openModal('🔐 Upload & Restore Backup (.json)', `
       <form id="restoreBackupForm" class="form-stack">
         <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.45;">
-          Select a <strong>Japan Kade (.json)</strong> backup file and enter your <strong>Admin Password</strong> to restore.
+          Select a <strong>Japan Kade (.json)</strong> backup file and enter your <strong>${inCloud ? 'Admin Login Password' : 'Local Security PIN'}</strong> to restore.
         </p>
         <div class="form-group">
           <label>Select Backup File (.json) *</label>
           <input type="file" id="gateRestoreFile" accept=".json" required />
         </div>
         <div class="form-group">
-          <label>Admin Password *</label>
-          <input type="password" id="gateRestorePwd" required placeholder="Enter admin password (default: 1234)" autocomplete="off" />
+          <label>${inCloud ? 'Admin Login Password *' : 'Local Security PIN *'}</label>
+          <input type="password" id="gateRestorePwd" required placeholder="${inCloud ? 'Enter Admin login password' : 'Enter local PIN (default: 1234)'}" autocomplete="current-password" />
         </div>
         <div id="gateRestoreErr" style="color:var(--danger);font-size:0.82rem;font-weight:600;display:none;"></div>
         <div style="display:flex;gap:8px;">
           <button type="button" class="btn btn-outline" style="flex:1;" onclick="document.getElementById('modalCloseBtn').click()">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="flex:1;">Verify &amp; Restore</button>
+          <button type="submit" class="btn btn-primary" id="gateRestoreSubmitBtn" style="flex:1;">Verify &amp; Restore</button>
         </div>
       </form>
     `, (body) => {
       const fileInp = body.querySelector('#gateRestoreFile');
       const pwdInp = body.querySelector('#gateRestorePwd');
       const errEl = body.querySelector('#gateRestoreErr');
-      body.querySelector('#restoreBackupForm').addEventListener('submit', (e) => {
+      const subBtn = body.querySelector('#gateRestoreSubmitBtn');
+      body.querySelector('#restoreBackupForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        if (pwdInp.value !== currentPwd) {
-          errEl.textContent = 'Incorrect Admin Password! Restore blocked.';
-          errEl.style.display = 'block';
-          logSystem('security', 'Failed Admin Password Attempt', 'Upload / Restore Backup');
-          saveDB();
-          return;
-        }
+        errEl.style.display = 'none';
         const file = fileInp.files[0];
         if (!file) {
           errEl.textContent = 'Please select a .json backup file.';
           errEl.style.display = 'block';
           return;
         }
+
+        if (inCloud) {
+          subBtn.disabled = true;
+          subBtn.textContent = 'Verifying...';
+          try {
+            await apiFetch('/api/auth/verify-password', {
+              method: 'POST',
+              body: JSON.stringify({ password: pwdInp.value, requireAdmin: true, context: 'Restore JSON Backup' }),
+            });
+          } catch (err) {
+            errEl.textContent = err.message || 'Incorrect Admin Password! Restore blocked.';
+            errEl.style.display = 'block';
+            subBtn.disabled = false;
+            subBtn.textContent = 'Verify & Restore';
+            return;
+          }
+        } else if (pwdInp.value !== currentPwd) {
+          errEl.textContent = 'Incorrect Local Security PIN! Restore blocked.';
+          errEl.style.display = 'block';
+          logSystem('security', 'Failed Local PIN Attempt', 'Upload / Restore Backup');
+          saveDB();
+          return;
+        }
+
         const reader = new FileReader();
         reader.onload = (ev) => {
           try {
@@ -669,13 +1268,15 @@
             db = normalizeDB(parsed);
             if (!db.settings.adminPassword) db.settings.adminPassword = currentPwd;
             logSystem('admin', 'Backup Restored from JSON', `${file.name} (${db.customers.length} customers, ${db.contracts.length} contracts)`);
-            saveDB();
+            saveDB({ replaceAll: true, force: true });
             closeModal();
             renderAll();
             toast('Backup restored successfully!');
           } catch (err) {
             errEl.textContent = 'Invalid backup JSON file.';
             errEl.style.display = 'block';
+            subBtn.disabled = false;
+            subBtn.textContent = 'Verify & Restore';
           }
         };
         reader.readAsText(file);
@@ -739,9 +1340,12 @@
   }
 
   function navigate(view) {
+    if (!view) return;
+    const targetView = document.getElementById(`view-${view}`);
+    if (!targetView) return;
     currentView = view;
     document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-    document.getElementById(`view-${view}`).classList.add('active');
+    targetView.classList.add('active');
     document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
 
     const activeNav = document.querySelector(`.nav-item[data-view="${view}"] span`);
@@ -756,6 +1360,7 @@
     applyI18n();
     applyTheme();
     updateOverdueBadge();
+    syncSubscriptionUI();
 
     const demoBanner = document.getElementById('demoModeBanner');
     if (demoBanner) {
@@ -770,8 +1375,12 @@
     else if (currentView === 'installments') renderInstallments();
     else if (currentView === 'inventory') renderInventory();
     else if (currentView === 'customers') renderCustomers();
+    else if (currentView === 'invoices') renderInvoices();
     else if (currentView === 'reports') renderReports();
     else if (currentView === 'settings') renderSettings();
+
+    const brandEl = document.getElementById('brandNameDisplay');
+    if (brandEl && db.settings?.bizName) brandEl.textContent = db.settings.bizName;
   }
 
   function updateOverdueBadge() {
@@ -823,9 +1432,9 @@
     const heroCol = document.getElementById('heroBigCollected');
     const heroAct = document.getElementById('heroActiveCount');
     if (heroCol) heroCol.textContent = fmtMoney(totalCollected);
-    if (heroAct) heroAct.innerHTML = `${activePlansCount} <span style="font-size:0.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(16,185,129,0.14);color:#059669;vertical-align:middle;margin-left:6px;">${onTimePct}% On-Time</span>`;
+    if (heroAct) heroAct.innerHTML = `${activePlansCount} <span style="font-size:0.75rem;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(16,185,129,0.22);color:#6ee7b7;border:1px solid rgba(110,231,183,0.3);vertical-align:middle;margin-left:6px;">${onTimePct}% On-Time</span>`;
 
-    // Cashflow Fintech Circular Progress Rings
+    // Cashflow Fintech Circular Progress Rings (Glassmorphic on Executive Card)
     const chartWrap = document.getElementById('heroAreaChart');
     if (chartWrap) {
       const makeRing = (pct, label, sub, id, c1, c2, tintBg, tintBorder, trackColor) => {
@@ -835,21 +1444,21 @@
         const offset = circ - (clamped / 100) * circ;
         return `
           <div class="ring-card" style="background:${tintBg};border:1px solid ${tintBorder};">
-            <svg width="104" height="104" viewBox="0 0 104 104" style="filter:drop-shadow(0 4px 10px ${tintBorder});">
+            <svg width="100" height="100" viewBox="0 0 104 104">
               <defs>
                 <linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="${c1}"/>
                   <stop offset="100%" stop-color="${c2}"/>
                 </linearGradient>
               </defs>
-              <circle cx="52" cy="52" r="${r}" fill="var(--surface)" stroke="${trackColor}" stroke-width="10"/>
+              <circle cx="52" cy="52" r="${r}" fill="transparent" stroke="${trackColor}" stroke-width="10"/>
               <circle cx="52" cy="52" r="${r}" fill="none" stroke="url(#${id})" stroke-width="10"
                 stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
                 transform="rotate(-90 52 52)"/>
-              <text x="52" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="var(--text)" font-family="Inter, sans-serif">${pct}<tspan font-size="12" font-weight="700" fill="var(--text-muted)">%</tspan></text>
+              <text x="52" y="56" text-anchor="middle" font-size="18" font-weight="800" fill="#ffffff" font-family="Inter, sans-serif">${pct}<tspan font-size="12" font-weight="700" fill="rgba(226,232,240,0.8)">%</tspan></text>
             </svg>
-            <div style="font-size:0.8rem;font-weight:700;color:var(--text);margin-top:8px;">${esc(label)}</div>
-            <div style="font-size:0.71rem;color:var(--text-muted);margin-top:2px;">${esc(sub)}</div>
+            <div style="font-size:0.8rem;font-weight:700;color:#ffffff;margin-top:8px;">${esc(label)}</div>
+            <div style="font-size:0.71rem;color:rgba(226,232,240,0.75);margin-top:2px;">${esc(sub)}</div>
           </div>
         `;
       };
@@ -857,29 +1466,29 @@
       const cappedProfitPct = Math.min(100, Math.max(0, profitPct));
       chartWrap.innerHTML = `
         <div class="rings-grid">
-          ${makeRing(todayCollectionPct, "Today's Collection", `${fmtMoney(todayPaid)} / ${fmtMoney(todayExpectedTotal)}`, 'ringEmerald', '#34d399', '#059669', 'rgba(16,185,129,0.06)', 'rgba(16,185,129,0.22)', 'rgba(16,185,129,0.14)')}
-          ${makeRing(arrearsCollectedPct, 'Arrears Collected', `${fmtMoney(arrearsPaid)} / ${fmtMoney(arrearsTotal)}`, 'ringTeal', '#2dd4bf', '#0284c7', 'rgba(13,148,136,0.06)', 'rgba(13,148,136,0.22)', 'rgba(13,148,136,0.14)')}
-          ${makeRing(cappedProfitPct, 'Profit Margin', `+${profitPct}% est.`, 'ringAmber', '#fbbf24', '#d97706', 'rgba(245,158,11,0.06)', 'rgba(245,158,11,0.22)', 'rgba(245,158,11,0.15)')}
+          ${makeRing(todayCollectionPct, "Today's Collection", `${fmtMoney(todayPaid)} / ${fmtMoney(todayExpectedTotal)}`, 'ringEmerald', '#34d399', '#10b981', 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.16)', 'rgba(255,255,255,0.14)')}
+          ${makeRing(arrearsCollectedPct, 'Arrears Collected', `${fmtMoney(arrearsPaid)} / ${fmtMoney(arrearsTotal)}`, 'ringSteel', '#93c5fd', '#38bdf8', 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.16)', 'rgba(255,255,255,0.14)')}
+          ${makeRing(cappedProfitPct, 'Profit Margin', `+${profitPct}% est.`, 'ringAmber', '#fcd34d', '#f59e0b', 'rgba(255,255,255,0.08)', 'rgba(255,255,255,0.16)', 'rgba(255,255,255,0.14)')}
         </div>
       `;
     }
 
-    // 4 Circular Icon Mini-Stats
+    // 4 Clean Executive Mini-Stats
     document.getElementById('dashboardKpis').innerHTML = `
       <div class="mini-stat">
-        <div class="mini-icon mi-pink">⚡</div>
+        <div class="mini-icon mi-pink"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 3 0 0 0-5 0c0 2 5 2 5 4a3 3 0 0 1-5 0M12 6v12"/></svg></div>
         <div><span class="mini-label">Receivable (${100 - collectionPct}%)</span><span class="mini-val">${fmtMoney(totalReceivable)}</span></div>
       </div>
       <div class="mini-stat">
-        <div class="mini-icon mi-purple">📈</div>
-        <div><span class="mini-label">Profit (+${profitPct}%)</span><span class="mini-val">${fmtMoney(totalExpectedProfit)}</span></div>
+        <div class="mini-icon mi-purple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div><span class="mini-label">Expected Profit (+${profitPct}%)</span><span class="mini-val">${fmtMoney(totalExpectedProfit)}</span></div>
       </div>
       <div class="mini-stat">
-        <div class="mini-icon mi-cyan">🪪</div>
+        <div class="mini-icon mi-cyan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
         <div><span class="mini-label">NIC Customers</span><span class="mini-val">${db.customers.length}</span></div>
       </div>
       <div class="mini-stat">
-        <div class="mini-icon mi-amber">📦</div>
+        <div class="mini-icon mi-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg></div>
         <div><span class="mini-label">Stock Value</span><span class="mini-val">${fmtMoney(totalStockValue)}</span></div>
       </div>
     `;
@@ -909,7 +1518,7 @@
               <circle cx="72" cy="72" r="52" fill="none" stroke="var(--ring-track)" stroke-width="18"/>
               <circle cx="72" cy="72" r="52" fill="none" stroke="#10b981" stroke-width="18" stroke-dasharray="${dashOn} ${C}" transform="rotate(-90 72 72)"/>
               <circle cx="72" cy="72" r="52" fill="none" stroke="#f59e0b" stroke-width="18" stroke-dasharray="${dashLate} ${C}" stroke-dashoffset="${-dashOn}" transform="rotate(-90 72 72)"/>
-              <circle cx="72" cy="72" r="52" fill="none" stroke="#0f766e" stroke-width="18" stroke-dasharray="${dashSev} ${C}" stroke-dashoffset="${-(dashOn + dashLate)}" transform="rotate(-90 72 72)"/>
+              <circle cx="72" cy="72" r="52" fill="none" stroke="#1d4466" stroke-width="18" stroke-dasharray="${dashSev} ${C}" stroke-dashoffset="${-(dashOn + dashLate)}" transform="rotate(-90 72 72)"/>
             </svg>
             <div class="donut-center">
               <strong>${activePlansCount}</strong>
@@ -919,29 +1528,11 @@
           <div class="donut-legend">
             <div class="donut-leg-item" style="cursor:pointer;" onclick="app.openDailyWithFilter('on_time')"><strong>${pOn}%</strong><span><i class="leg-dot" style="background:#10b981"></i>On-Time</span></div>
             <div class="donut-leg-item" style="cursor:pointer;" onclick="app.openDailyWithFilter('late')"><strong>${pLate}%</strong><span><i class="leg-dot" style="background:#f59e0b"></i>Late</span></div>
-            <div class="donut-leg-item" style="cursor:pointer;" onclick="app.openDailyWithFilter('over_60')"><strong>${pSev}%</strong><span><i class="leg-dot" style="background:#0f766e"></i>60d+/Def</span></div>
+            <div class="donut-leg-item" style="cursor:pointer;" onclick="app.openDailyWithFilter('over_60')"><strong>${pSev}%</strong><span><i class="leg-dot" style="background:#1d4466"></i>60d+/Def</span></div>
           </div>
         </div>
       `;
     }
-
-    // 4 Full-Gradient Cashflow Fintech Aging Cards (Emerald, Amber, Ocean Teal, Deep Slate/Coral)
-    const gradCards = [
-      { key: 'on_time', cls: 'gc-emerald', title: statusLabel('on_time'), count: cntOnTime, amt: active.filter((x) => x.ev.status === 'on_time').reduce((s, x) => s + x.ev.balance, 0), svg: `<svg width="54" height="36" viewBox="0 0 54 36"><rect x="2" y="20" width="5" height="14" rx="2" fill="#fff"/><rect x="11" y="12" width="5" height="22" rx="2" fill="#fff"/><rect x="20" y="16" width="5" height="18" rx="2" fill="#fff"/><rect x="29" y="6" width="5" height="28" rx="2" fill="#fff"/><rect x="38" y="14" width="5" height="20" rx="2" fill="#fff"/></svg>` },
-      { key: 'late', cls: 'gc-amber', title: statusLabel('late'), count: cntLate, amt: active.filter((x) => x.ev.status === 'late').reduce((s, x) => s + x.ev.balance, 0), svg: `<svg width="64" height="36" viewBox="0 0 64 36"><path d="M0,28 Q16,12 32,20 T64,10 L64,36 L0,36 Z" fill="rgba(255,255,255,0.28)"/><path d="M0,28 Q16,12 32,20 T64,10" fill="none" stroke="#fff" stroke-width="2"/></svg>` },
-      { key: 'over_60', cls: 'gc-teal', title: `${statusLabel('over_60')} & 90d`, count: cnt60 + cnt90, amt: active.filter((x) => x.ev.status === 'over_60' || x.ev.status === 'over_90').reduce((s, x) => s + x.ev.balance, 0), svg: `<svg width="64" height="36" viewBox="0 0 64 36"><polyline points="2,28 14,14 26,24 38,8 50,20 62,12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>` },
-      { key: 'defaulter', cls: 'gc-coral', title: statusLabel('defaulter'), count: cntDef, amt: active.filter((x) => x.ev.status === 'defaulter').reduce((s, x) => s + x.ev.balance, 0), svg: `<svg width="54" height="36" viewBox="0 0 54 36"><rect x="2" y="18" width="5" height="16" rx="2" fill="#fff"/><rect x="11" y="8" width="5" height="26" rx="2" fill="#fff"/><rect x="20" y="22" width="5" height="12" rx="2" fill="#fff"/><rect x="29" y="10" width="5" height="24" rx="2" fill="#fff"/><rect x="38" y="4" width="5" height="30" rx="2" fill="#fff"/></svg>` },
-    ];
-    document.getElementById('agingBucketsGrid').innerHTML = gradCards.map((g) => `
-      <div class="grad-card ${g.cls}" onclick="app.openDailyWithFilter('${g.key}')">
-        <div>
-          <div class="gc-title">${esc(g.title)}</div>
-          <div class="gc-count">${g.count}</div>
-          <div class="gc-sub">${fmtMoney(g.amt)}</div>
-        </div>
-        <div class="gc-graphic">${g.svg}</div>
-      </div>
-    `).join('');
 
     // Today's Collections (Due Today only, excluding already paid today)
     const todayCollections = active
@@ -992,39 +1583,6 @@
             `).join('')}
           </tbody>
         </table>
-      `;
-    }
-
-    // Cashflow & Profit Snapshot (Right Column Card 2)
-    const cfWrap = document.getElementById('dashboardCashflowSummary');
-    if (cfWrap) {
-      const soldPurchaseCost = db.contracts.reduce((s, c) => s + (Number(c.purchasePrice) || 0), 0);
-      const soldSellingVal = db.contracts.reduce((s, c) => s + (Number(c.sellingPrice) || 0), 0);
-      const markupProfit = soldSellingVal - soldPurchaseCost;
-      const totalInterestRev = db.contracts.reduce((s, c) => s + (Number(c.totalInterest) || 0), 0);
-      cfWrap.innerHTML = `
-        <div class="cashflow-summary-grid">
-          <div class="cf-box">
-            <span>Paid Today (${paidTodayCount})</span>
-            <strong style="color:var(--primary);">${fmtMoney(todayPaid)}</strong>
-          </div>
-          <div class="cf-box">
-            <span>Purchase Cost</span>
-            <strong>${fmtMoney(soldPurchaseCost)}</strong>
-          </div>
-          <div class="cf-box">
-            <span>Item Markup</span>
-            <strong style="color:var(--primary);">+${fmtMoney(markupProfit)}</strong>
-          </div>
-          <div class="cf-box cf-box-accent">
-            <span>4% / 5% Interest</span>
-            <strong style="color:var(--primary);">+${fmtMoney(totalInterestRev)}</strong>
-          </div>
-        </div>
-        <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-muted);padding-top:10px;border-top:1px solid var(--border);">
-          <span>Total Selling Value: <strong style="color:var(--text);">${fmtMoney(soldSellingVal)}</strong> · Overdue Unpaid: <strong style="color:var(--danger);">${fmtMoney(arrearsRemaining)}</strong></span>
-          <a href="#" onclick="app.navigate('installments');return false;" style="color:var(--primary);font-weight:700;text-decoration:none;">View All Contracts →</a>
-        </div>
       `;
     }
 
@@ -1319,6 +1877,7 @@
                 <td>${i.warrantyMonths || 0} mos</td>
                 <td style="white-space:nowrap;">
                   <button class="btn btn-outline btn-xs" onclick="app.openItemModal('${i.id}')">Edit</button>
+                  <button class="btn btn-outline btn-xs" onclick="app.openLabelModal('${i.id}')">Label</button>
                   <button class="btn btn-danger-outline btn-xs" onclick="app.deleteItem('${i.id}')">Del</button>
                 </td>
               </tr>
@@ -1373,12 +1932,208 @@
     `;
   }
 
+  function renderCloudAndAccessSettings() {
+    const inCloud = cloudState.mode === 'cloud' && cloudState.user;
+    const isAdmin = isCloudAdmin();
+    const u = cloudState.user;
+
+    const roleBadge = document.getElementById('settingsRoleBadge');
+    if (roleBadge) {
+      if (inCloud) {
+        roleBadge.textContent = u.role === 'admin' ? 'Admin' : 'Staff';
+        roleBadge.className = `role-pill ${u.role === 'admin' ? '' : 'staff'}`;
+      } else {
+        roleBadge.textContent = 'Offline Local';
+        roleBadge.className = 'role-pill staff';
+      }
+    }
+
+    const profBox = document.getElementById('accountProfileBox');
+    if (profBox) {
+      if (inCloud) {
+        const lastUpdated = cloudState.updatedAt ? new Date(cloudState.updatedAt).toLocaleString() : 'Not synced yet';
+        profBox.innerHTML = `
+          <div><span>Signed In As</span><strong>${esc(u.name)}</strong></div>
+          <div><span>Email Address</span><strong>${esc(u.email)}</strong></div>
+          <div><span>Role &amp; Access</span><strong>${u.role === 'admin' ? 'Administrator (Full Access)' : 'Staff / Collector'}</strong></div>
+          <div><span>Cloud Sync Revision</span><strong>#${cloudState.revision} · ${esc(lastUpdated)}</strong></div>
+        `;
+      } else {
+        profBox.innerHTML = `
+          <div><span>Current Mode</span><strong>Offline Browser Storage</strong></div>
+          <div><span>Status</span><strong>Not connected to Cloud Login</strong></div>
+        `;
+      }
+    }
+
+    const pwdForm = document.getElementById('userPasswordForm');
+    if (pwdForm) pwdForm.style.display = inCloud ? 'flex' : 'none';
+
+    const syncNowBtn = document.getElementById('manualSyncNowBtn');
+    const pushBtn = document.getElementById('pushLocalToCloudBtn');
+    const signOutBtn = document.getElementById('settingsSignOutBtn');
+    if (syncNowBtn) syncNowBtn.style.display = inCloud ? 'inline-flex' : 'none';
+    if (pushBtn) pushBtn.style.display = inCloud && isAdmin ? 'inline-flex' : 'none';
+    if (signOutBtn) signOutBtn.textContent = inCloud ? 'Sign Out' : 'Switch to Cloud Login →';
+
+    const userMgmtCard = document.getElementById('userManagementCard');
+    if (userMgmtCard) {
+      userMgmtCard.style.display = inCloud && isActualAdmin() ? 'block' : 'none';
+    }
+
+    const subAdminList = document.getElementById('bhSubAdminList');
+    if (subAdminList && isActualAdmin()) {
+      const keys = new Set(['local_client', ...Object.keys(getAllSubRecords())]);
+      (cloudState.users || []).forEach((usr) => {
+        if (usr.role !== 'admin' && usr.email) keys.add(usr.email.toLowerCase());
+      });
+      subAdminList.innerHTML = Array.from(keys).map((k) => {
+        const m = getSubscriptionMeta(k);
+        return `
+          <div class="user-row-card">
+            <div class="user-row-main">
+              <div class="user-row-name"><strong>${esc(k)}</strong> <span class="role-pill ${m.active ? '' : 'disabled'}">${esc(m.label)}</span></div>
+            </div>
+            <div class="user-row-actions">
+              <button type="button" class="btn btn-outline btn-xs" onclick="app.adminSetSubscription('${esc(k)}', 'trial')">1m Trial</button>
+              <button type="button" class="btn btn-primary btn-xs" onclick="app.adminSetSubscription('${esc(k)}', 'monthly')">Monthly</button>
+              <button type="button" class="btn btn-success btn-xs" onclick="app.adminSetSubscription('${esc(k)}', 'yearly')">Yearly</button>
+              <button type="button" class="btn btn-danger-outline btn-xs" onclick="app.adminSetSubscription('${esc(k)}', 'suspended')">Suspend</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    const localPinCard = document.getElementById('localPinCard');
+    if (localPinCard) {
+      localPinCard.style.display = inCloud ? 'none' : 'block';
+    }
+
+    const urlInp = document.getElementById('setCloudApiUrl');
+    if (urlInp && document.activeElement !== urlInp) {
+      urlInp.value = cloudState.url;
+    }
+
+    const pinForm = document.getElementById('formSetQuickPin');
+    const lockBtnTop = document.getElementById('lockScreenBtn');
+    const lockBtnSet = document.getElementById('settingsLockNowBtn');
+    const clearPinBtn = document.getElementById('btnClearQuickPin');
+    const pinNote = document.getElementById('quickPinStatusNote');
+    const hasQuickPin = inCloud && hasStoredQuickPin(u.id);
+    if (pinForm) pinForm.style.display = inCloud ? 'flex' : 'none';
+    if (lockBtnTop) lockBtnTop.style.display = hasQuickPin ? 'grid' : 'none';
+    if (lockBtnSet) lockBtnSet.style.display = hasQuickPin ? 'inline-flex' : 'none';
+    if (clearPinBtn) clearPinBtn.style.display = hasQuickPin ? 'inline-flex' : 'none';
+    if (pinNote) {
+      pinNote.textContent = hasQuickPin
+        ? '✓ Quick PIN is active on this device. Screen auto-locks after idle timeout.'
+        : 'Set a 4–6 digit PIN for fast screen unlock after 5-minute idle lock.';
+    }
+
+    const cloudMetaBox = document.getElementById('cloudSyncMetaBox');
+    if (cloudMetaBox) {
+      cloudMetaBox.innerHTML = `
+        <div><span>Database Engine</span><strong>Cloudflare D1 (APAC)</strong></div>
+        <div><span>Connection Mode</span><strong>${inCloud ? 'Live Multi-Device Sync' : 'Offline Local'}</strong></div>
+        <div><span>Cloud Records</span><strong>${db.customers.length} Cus · ${db.items.length} Items · ${db.contracts.length} Plans</strong></div>
+        <div><span>Last Updated By</span><strong>${esc(cloudState.updatedBy || (u?.email || 'local'))}</strong></div>
+      `;
+    }
+
+    const pullBtn = document.getElementById('pullFromCloudBtn');
+    const snapBtn = document.getElementById('saveCloudSnapshotBtn');
+    if (pullBtn) pullBtn.style.display = inCloud ? 'inline-flex' : 'none';
+    if (snapBtn) snapBtn.style.display = inCloud ? 'inline-flex' : 'none';
+
+    const usersWrap = document.getElementById('usersListWrap');
+    if (usersWrap && inCloud && isAdmin) {
+      if (!cloudState.users.length) {
+        usersWrap.innerHTML = `<div class="empty-state" style="padding:18px;">Loading users...</div>`;
+      } else {
+        usersWrap.innerHTML = cloudState.users.map((usr) => {
+          const isSelf = usr.id === u.id;
+          const lastLogin = usr.lastLoginAt ? new Date(usr.lastLoginAt).toLocaleString() : 'Never';
+          return `
+            <div class="user-row-card">
+              <div class="user-row-main">
+                <div class="user-row-name">
+                  <span>${esc(usr.name)}</span>
+                  <span class="role-pill ${usr.role === 'admin' ? '' : 'staff'}">${usr.role === 'admin' ? 'Admin' : 'Staff'}</span>
+                  ${!usr.active ? '<span class="role-pill disabled">Pending / Disabled</span>' : ''}
+                  ${isSelf ? '<small style="color:var(--primary-dark);font-weight:700;">(You)</small>' : ''}
+                </div>
+                <div class="user-row-email">${esc(usr.email)} · Last login: ${esc(lastLogin)}</div>
+              </div>
+              <div class="user-row-actions">
+                <button type="button" class="btn btn-outline btn-xs" onclick="app.openResetUserPwdModal('${usr.id}')">Reset Pwd</button>
+                ${!isSelf ? `<button type="button" class="btn ${usr.active ? 'btn-outline' : 'btn-success'} btn-xs" onclick="app.toggleUserActive('${usr.id}', ${!usr.active})">${usr.active ? 'Disable' : 'Approve / Enable'}</button>` : ''}
+                ${!isSelf ? `<button type="button" class="btn btn-danger-outline btn-xs" onclick="app.deleteUserAccount('${usr.id}')">Del</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    const authLogsWrap = document.getElementById('recentAuthLogsWrap');
+    if (authLogsWrap && inCloud && isAdmin) {
+      const logs = (cloudState.authLogs || []).slice(0, 8);
+      authLogsWrap.innerHTML = logs.length
+        ? logs.map((l) => `
+          <div class="auth-log-row">
+            <div><strong>${esc(l.action)}</strong> · <span style="color:var(--text-muted)">${esc(l.actor_email || '')} — ${esc(l.detail || '')}</span></div>
+            <small style="color:var(--text-muted);white-space:nowrap;">${esc(new Date(l.created_at).toLocaleString())}</small>
+          </div>
+        `).join('')
+        : '<div style="font-size:0.78rem;color:var(--text-muted);">No login activity recorded yet.</div>';
+    }
+
+    const cloudBackupsWrap = document.getElementById('cloudBackupsListWrap');
+    if (cloudBackupsWrap && inCloud) {
+      const list = cloudState.cloudBackups || [];
+      cloudBackupsWrap.innerHTML = list.length ? `
+        <div class="snapshot-list">
+          <div style="font-size:0.75rem;font-weight:700;color:var(--text-muted);margin-bottom:2px;">Daily Cloud Backups (Cloudflare D1)</div>
+          ${list.map((b) => `
+            <div class="snapshot-row">
+              <div><strong>${esc(b.date)}</strong> <small style="color:var(--text-muted)">· ${b.contractsCount} plans (${esc(b.savedBy || '')})</small></div>
+              ${isAdmin ? `
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-outline btn-xs" onclick="app.downloadCloudBackup('${esc(b.date)}')">Download</button>
+                  <button type="button" class="btn btn-outline btn-xs" onclick="app.restoreCloudBackup('${esc(b.date)}')">Restore</button>
+                </div>
+              ` : '<small style="color:var(--text-muted)">Saved</small>'}
+            </div>
+          `).join('')}
+        </div>
+      ` : '<div style="font-size:0.76rem;color:var(--text-muted);margin-top:6px;">Cloud daily snapshot will auto-save once live business records exist.</div>';
+    } else if (cloudBackupsWrap) {
+      cloudBackupsWrap.innerHTML = '';
+    }
+  }
+
   function renderSettings() {
     document.getElementById('setBizName').value = db.settings.bizName || 'Japan Kade';
     document.getElementById('setBizAddress').value = db.settings.bizAddress || '';
     document.getElementById('setBizPhone').value = db.settings.bizPhone || '';
     document.getElementById('setDefaultRate').value = String(db.settings.defaultRate || 4);
     document.getElementById('setCurrency').value = db.settings.currency || 'Rs.';
+
+    const remTime = document.getElementById('setReminderTime');
+    const idleSel = document.getElementById('setIdleLockMinutes');
+    const remStatus = document.getElementById('reminderStatusText');
+    if (remTime) remTime.value = db.settings.reminderTime || '09:00';
+    if (idleSel) idleSel.value = String(db.settings.idleLockMinutes ?? 5);
+    if (remStatus) {
+      const todayDueCount = db.contracts.filter((c) => {
+        const ev = evaluateContract(c);
+        return ev.balance > 0 && ev.isDueToday && !hasPaidToday(c.id);
+      }).length;
+      const perm = typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+      const permText = perm === 'granted' ? 'Enabled' : (perm === 'denied' ? 'Blocked in browser' : 'Not enabled yet');
+      remStatus.textContent = `Permission: ${permText} · ${todayDueCount} customer(s) due today · Alert at ${db.settings.reminderTime || '09:00'}`;
+    }
 
     const autoChk = document.getElementById('autoBackupToggle');
     const autoStat = document.getElementById('autoBackupStatus');
@@ -1415,6 +2170,8 @@
         </div>
       ` : '';
     }
+
+    renderCloudAndAccessSettings();
   }
 
   // Modals: Customer & NIC
@@ -1541,7 +2298,7 @@
         <div class="form-row">
           <div class="form-group">
             <label>Tracking Code *</label>
-            <input type="text" id="itmTrackCode" value="${esc(itm?.trackingCode || '')}" required placeholder="e.g. JK-TV-006" />
+            <input type="text" id="itmTrackCode" value="${esc(editId ? (itm?.trackingCode || '') : nextItemCode())}" required placeholder="e.g. JK-TV-006" />
           </div>
           <div class="form-group">
             <label>Item Name &amp; Model *</label>
@@ -1609,6 +2366,266 @@
         toast(clearedDemo ? 'Electric item added! Sample demo data cleared.' : (editId ? 'Item updated!' : 'Electric item added!'));
       });
     });
+  }
+
+  // Discount rule: up to 20% off, never below purchase price, unless Admin approves
+  const MAX_FREE_DISCOUNT = 20;
+
+  function attachDiscountRule(body, form, itemSelect, priceInput) {
+    const box = document.createElement('div');
+    box.className = 'form-stack';
+    box.innerHTML = `
+      <div class="form-group"><label>Discount (%)</label><input type="number" class="disc-pct" min="0" max="100" step="any" /></div>
+      <small class="disc-note"></small>
+      <div class="form-group disc-auth" style="display:none;"><label>Admin password (extra discount)</label><input type="password" class="disc-pwd" autocomplete="off" /></div>`;
+    priceInput.closest('.form-row').after(box);
+    const pct = box.querySelector('.disc-pct');
+    const pwd = box.querySelector('.disc-pwd');
+    let approved = '';
+
+    const state = () => {
+      const item = getItem(itemSelect.value);
+      const price = Number(priceInput.value);
+      const lowest = Math.ceil(Math.max(item.purchasePrice, item.sellingPrice * (1 - MAX_FREE_DISCOUNT / 100)));
+      return { item, price, lowest, needsAdmin: price < lowest, key: `${item.id}:${price}` };
+    };
+    const show = (fillPct = true) => {
+      const { item, price, lowest, needsAdmin } = state();
+      const off = item.sellingPrice > 0 ? Math.max(0, (1 - price / item.sellingPrice) * 100) : 0;
+      if (fillPct) pct.value = Math.round(off * 100) / 100;
+      const note = box.querySelector('.disc-note');
+      note.textContent = `Lowest price without password: ${fmtMoney(lowest)}${price < item.purchasePrice ? ' · WARNING: below purchase price' : ''}`;
+      note.style.color = needsAdmin ? 'var(--danger)' : 'var(--text-muted)';
+      box.querySelector('.disc-auth').style.display = needsAdmin ? '' : 'none';
+    };
+
+    pct.addEventListener('input', () => {
+      const { item } = state();
+      priceInput.value = Math.round(item.sellingPrice * (1 - Math.min(100, Math.max(0, Number(pct.value))) / 100));
+      priceInput.dispatchEvent(new Event('input'));
+      show(false);
+    });
+    priceInput.addEventListener('input', () => { if (document.activeElement !== pct) show(); });
+    itemSelect.addEventListener('change', () => show());
+    show();
+
+    let checking = false;
+    form.addEventListener('submit', async (e) => {
+      const now = state();
+      if (!now.needsAdmin || approved === now.key) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if (checking) return;
+      const inCloud = cloudState.mode === 'cloud' && cloudState.user;
+      if (inCloud && cloudState.user.role !== 'admin') {
+        toast('Only an Admin can give this discount. Ask the Admin to sign in.');
+        return;
+      }
+      if (!pwd.value) {
+        toast('Admin password is needed for this discount.');
+        pwd.focus();
+        return;
+      }
+      checking = true;
+      let ok = false;
+      try {
+        if (inCloud) {
+          await apiFetch('/api/auth/verify-password', {
+            method: 'POST',
+            body: JSON.stringify({ password: pwd.value, requireAdmin: true, context: 'Extra Discount' }),
+          });
+          ok = true;
+        } else {
+          ok = pwd.value === String(db.settings?.adminPassword || '1234');
+        }
+      } catch (err) {
+        toast(err.message || 'Could not check the password.');
+      }
+      checking = false;
+      if (!ok) {
+        if (!inCloud) toast('Wrong password.');
+        return;
+      }
+      approved = state().key;
+      if (approved !== now.key) return;
+      logSystem('admin', 'Extra Discount Approved', `${now.item.name}: ${fmtMoney(now.item.sellingPrice)} to ${fmtMoney(now.price)}`);
+      saveDB();
+      setTimeout(() => form.querySelector('[type=submit]').click(), 0);
+    }, true);
+  }
+
+  // Barcode readers type the code and press Enter
+  function attachScanner(itemSelect, onRepeat) {
+    const box = document.createElement('div');
+    box.className = 'form-group';
+    box.innerHTML = '<label>Scan barcode</label><input type="text" class="scan-code" placeholder="Scan or type item code, then Enter" autocomplete="off" />';
+    itemSelect.closest('.form-group').before(box);
+    const input = box.querySelector('input');
+    let last = '';
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      const code = input.value.trim().toUpperCase();
+      input.value = '';
+      if (!code) return;
+      const item = db.items.find((i) => String(i.trackingCode || '').toUpperCase() === code);
+      if (!item || !Array.from(itemSelect.options).some((o) => o.value === item.id)) {
+        toast(item ? `${item.name} is out of stock.` : `No item with code ${code}`);
+        return;
+      }
+      if (last === item.id && itemSelect.value === item.id) {
+        if (onRepeat) onRepeat();
+        return;
+      }
+      last = item.id;
+      itemSelect.value = item.id;
+      itemSelect.dispatchEvent(new Event('change'));
+      toast(item.name);
+    });
+    setTimeout(() => input.focus(), 50);
+  }
+
+  // Barcode labels (Code 128)
+  function nextItemCode() {
+    const used = db.items.map((i) => Number(/^JK(\d+)$/.exec(i.trackingCode || '')?.[1] || 0));
+    return `JK${String(Math.max(0, ...used) + 1).padStart(5, '0')}`;
+  }
+
+  function barcodeSvg(code) {
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    JsBarcode(svg, code, { format: 'CODE128', width: 2, height: 50, fontSize: 16, margin: 10 });
+    svg.setAttribute('viewBox', `0 0 ${parseFloat(svg.getAttribute('width'))} ${parseFloat(svg.getAttribute('height'))}`);
+    svg.removeAttribute('width');
+    svg.removeAttribute('height');
+    return svg.outerHTML;
+  }
+
+  function openLabelModal(itemId = null) {
+    openModal('Print Barcode Labels', `
+      <form id="labelForm" class="form-stack">
+        <p>Enter how many labels you need for each item.</p>
+        ${db.items.map((i) => `
+          <div class="label-row">
+            <span>${esc(i.name)}<small>${esc(i.trackingCode || 'No code')}</small></span>
+            <input type="number" min="0" max="500" data-id="${i.id}" value="${i.id === itemId ? Math.max(1, i.stock) : 0}" />
+          </div>`).join('')}
+        <div class="form-group"><label>Printer</label>
+          <select id="labelLayout"><option value="a4">A4 sheet (3 in a row)</option><option value="roll">Label printer (50 x 30 mm)</option></select>
+        </div>
+        <button type="submit" class="btn btn-primary">Print Labels</button>
+      </form>
+    `, (body) => {
+      body.querySelector('#labelForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        let labels = '';
+        for (const input of body.querySelectorAll('input[data-id]')) {
+          const n = Math.min(500, Math.floor(Number(input.value) || 0));
+          if (n <= 0) continue;
+          const item = getItem(input.dataset.id);
+          let svg;
+          try {
+            if (!item.trackingCode) throw new Error('empty');
+            svg = barcodeSvg(item.trackingCode);
+          } catch {
+            toast(`${item.name} needs a code in English letters or numbers.`);
+            return;
+          }
+          labels += `<div class="label"><b>${esc(item.name)}</b>${svg}<span>${fmtMoney(item.sellingPrice)}</span></div>`.repeat(n);
+        }
+        if (!labels) {
+          toast('Enter the number of labels.');
+          return;
+        }
+        const roll = body.querySelector('#labelLayout').value === 'roll';
+        printHtmlDirect(`<!DOCTYPE html><meta charset="UTF-8"><title>Labels</title><style>
+          @page { ${roll ? 'size: 50mm 30mm; margin: 0;' : 'size: A4; margin: 8mm;'} }
+          body { margin: 0; font-family: Arial, sans-serif; display: flex; flex-wrap: wrap; align-content: flex-start; gap: ${roll ? '0' : '2mm'}; }
+          .label { width: 50mm; height: ${roll ? '29.5mm' : '30mm'}; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; break-inside: avoid; }
+          .label b { font-size: 8pt; white-space: nowrap; overflow: hidden; max-width: 48mm; }
+          .label svg { width: 46mm; height: 18mm; }
+          .label span { font-size: 9pt; font-weight: bold; }
+        </style>${labels}`);
+      });
+    });
+  }
+
+  // Modals: Cash Sale (sold directly from the shop)
+  function openCashSaleModal() {
+    const inStock = db.items.filter((i) => i.stock > 0);
+    if (!inStock.length) {
+      toast('Please add an item with stock first!');
+      navigate('inventory');
+      return;
+    }
+    openModal('Cash Sale', `
+      <form id="cashForm" class="form-stack">
+        <div class="form-group"><label>Item *</label>
+          <select id="cashItem">${inStock.map((i) => `<option value="${i.id}">${esc(i.name)} (Stock: ${i.stock})</option>`).join('')}</select>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Quantity *</label><input type="number" id="cashQty" min="1" step="1" value="1" required /></div>
+          <div class="form-group"><label>Price for one *</label><input type="number" id="cashPrice" min="1" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Customer name (optional)</label><input type="text" id="cashName" /></div>
+          <div class="form-group"><label>Method</label><select id="cashMethod"><option>Cash</option><option>Bank Transfer</option><option>Card</option></select></div>
+        </div>
+        <div class="calc-preview" id="cashTotal"></div>
+        <button type="submit" class="btn btn-success">Complete Sale</button>
+      </form>
+    `, (body) => {
+      const el = (id) => body.querySelector(`#${id}`);
+      const total = () => { el('cashTotal').innerHTML = `<div>Total: <strong>${fmtMoney(Number(el('cashQty').value) * Number(el('cashPrice').value))}</strong></div>`; };
+      const price = () => { el('cashPrice').value = getItem(el('cashItem').value).sellingPrice; total(); };
+      el('cashItem').addEventListener('change', price);
+      el('cashQty').addEventListener('input', total);
+      el('cashPrice').addEventListener('input', total);
+      price();
+      attachDiscountRule(body, el('cashForm'), el('cashItem'), el('cashPrice'));
+      attachScanner(el('cashItem'), () => {
+        el('cashQty').value = Number(el('cashQty').value) + 1;
+        total();
+      });
+      let done = false;
+      el('cashForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (done) return;
+        const itm = getItem(el('cashItem').value);
+        const qty = Number(el('cashQty').value);
+        if (!itm || qty > itm.stock) {
+          toast(`Only ${itm ? itm.stock : 0} in stock.`);
+          return;
+        }
+        done = true;
+        clearDemoDataIfNeeded({ itemId: itm.id });
+        const item = getItem(itm.id);
+        const sale = {
+          id: uid('pay'), saleType: 'cash', contractId: '', itemId: item.id, itemName: item.name, qty,
+          amount: qty * Number(el('cashPrice').value), cost: qty * item.purchasePrice,
+          date: todayISO(), warrantyMonths: item.warrantyMonths || 0, method: el('cashMethod').value, customerName: el('cashName').value.trim(), note: 'Cash sale',
+        };
+        item.stock -= qty;
+        db.payments.unshift(sale);
+        logActivity('sale', 'Cash Sale', `${item.name} x ${qty}`, sale.amount);
+        saveDB();
+        renderAll();
+        openReceipt(sale.id);
+      });
+    });
+  }
+
+  function cancelCashSale(id) {
+    const sale = db.payments.find((p) => p.id === id);
+    if (!sale) return;
+    requireAdminPassword('Cancel Cash Sale', `Cancel the sale of <strong>${esc(sale.itemName)}</strong> (${fmtMoney(sale.amount)})? Stock will be returned.`, '', () => {
+      db.payments = db.payments.filter((p) => p.id !== id);
+      const item = getItem(sale.itemId);
+      if (item) item.stock += sale.qty;
+      logSystem('admin', 'Cash Sale Cancelled', `${sale.itemName} x ${sale.qty}`, sale.amount);
+      saveDB();
+      renderAll();
+      toast('Sale cancelled.');
+    }, 'Cancel Sale');
   }
 
   // Modals: New Installment Sale
@@ -1785,6 +2802,8 @@
       });
       [inpPrice, inpDown, selRate, inpMonths].forEach((el) => el.addEventListener('input', recalc));
       syncItemPrice();
+      attachDiscountRule(body, body.querySelector('#saleForm'), selItem, inpPrice);
+      attachScanner(selItem);
 
       body.querySelector('#saleForm').addEventListener('submit', (e) => {
         e.preventDefault();
@@ -1827,6 +2846,7 @@
           itemId: activeItm.id,
           itemTrackingCode: activeItm.trackingCode || '',
           itemName: activeItm.name,
+          warrantyMonths: activeItm.warrantyMonths || 0,
           purchasePrice: activeItm.purchasePrice,
           sellingPrice: price,
           downPayment: down,
@@ -1981,33 +3001,140 @@
         logActivity('payment', 'Installment Payment Received', `${cus.name} — ${c.itemName} (${payRecord.method})`, amt, payRecord.date, { paymentId: payRecord.id });
         saveDB();
         renderAll();
-        showReceiptModal(c, cus, payRecord);
+        openReceipt(payRecord.id);
         toast(`Payment of ${fmtMoney(amt)} recorded!`);
       });
     });
   }
 
-  function showReceiptModal(c, cus, pay) {
-    const newBal = Math.max(0, c.totalPayable - c.paidAmount);
-    openModal('Payment Receipt — ' + (db.settings.bizName || 'Japan Kade'), `
+  function printHtmlDirect(docHtml) {
+    const existing = document.getElementById('jkPrintFrame');
+    if (existing) existing.remove();
+    const frame = document.createElement('iframe');
+    frame.id = 'jkPrintFrame';
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;opacity:0;pointer-events:none;';
+    document.body.appendChild(frame);
+    const doc = frame.contentDocument || frame.contentWindow.document;
+    doc.open();
+    doc.write(docHtml);
+    doc.close();
+    const win = frame.contentWindow;
+    let cleaned = false;
+    const cleanup = () => {
+      if (cleaned) return;
+      cleaned = true;
+      setTimeout(() => frame.remove(), 500);
+    };
+    win.addEventListener('afterprint', cleanup);
+    setTimeout(() => {
+      win.focus();
+      win.print();
+    }, 150);
+  }
+
+  // Receipts (A5) for installment payments and cash sales
+  function receiptHtml(pay, isCopy) {
+    const c = pay.contractId ? db.contracts.find((x) => x.id === pay.contractId) : null;
+    const cus = c ? getCustomer(c.customerId) : null;
+    const source = c || pay;
+    const months = Number(source.warrantyMonths ?? getItem(source.itemId)?.warrantyMonths ?? 0);
+    const soldOn = c ? c.startDate : pay.date;
+    const warranty = months > 0
+      ? `Warranty: ${months} months from ${soldOn} (until ${addMonthsISO(soldOn, months)})`
+      : 'No warranty for this item';
+    const rows = [['Receipt No', pay.id], ['Date', pay.date]];
+    if (c) {
+      const at = db.payments.indexOf(pay);
+      const later = db.payments.filter((p, i) => p.contractId === c.id && (p.date > pay.date || (p.date === pay.date && i < at)));
+      const balance = Math.max(0, c.totalPayable - c.paidAmount + later.reduce((t, p) => t + Number(p.amount), 0));
+      rows.push(['Card Code', c.agreementCode || '-'], ['Customer', `${cus.name} (${cus.nic})`], ['Item', c.itemName],
+        [`Amount Paid (${pay.method})`, fmtMoney(pay.amount)], ['Remaining Balance', fmtMoney(balance)]);
+    } else {
+      rows.push(['Customer', pay.customerName || '-'], ['Item', pay.itemName], ['Quantity', pay.qty],
+        ['Unit Price', fmtMoney(pay.amount / pay.qty)], [`Total Paid (${pay.method})`, fmtMoney(pay.amount)]);
+    }
+    return `
+      <div class="rc">
+        <div class="rc-head">
+          <div>
+            <h2>${esc(db.settings.bizName || 'Japan Kade')}</h2>
+            <p>${esc(db.settings.bizAddress || 'Sri Lanka')} · ${esc(db.settings.bizPhone || '')}</p>
+          </div>
+          <span class="rc-badge ${isCopy ? 'is-copy' : ''}">${isCopy ? 'REPRINT COPY' : 'OFFICIAL RECEIPT'}</span>
+        </div>
+        <div class="rc-hero">
+          <div>
+            <div class="rc-hero-label">Amount Paid</div>
+            <div class="rc-hero-amt">${fmtMoney(pay.amount)}</div>
+          </div>
+          <div class="rc-hero-meta">
+            <span class="rc-hero-method">${esc(pay.method)}</span>
+            <div>${esc(pay.date)}</div>
+          </div>
+        </div>
+        <div class="rc-card">
+          <table>${rows.map(([k, v]) => `<tr><td>${esc(k)}</td><td><strong>${esc(v)}</strong></td></tr>`).join('')}</table>
+        </div>
+        <div class="rc-foot">
+          <div class="rc-signs">
+            <div>Customer Signature</div>
+            <div>Authorized Signature</div>
+          </div>
+          <div class="rc-warranty">${esc(warranty)}</div>
+          <div class="rc-thanks">Thank you for choosing ${esc(db.settings.bizName || 'Business Hub')}!</div>
+          <div class="rc-powered">Powered by <strong>Business Hub</strong></div>
+        </div>
+      </div>`;
+  }
+
+  function openReceipt(payId, isCopy = false) {
+    const pay = db.payments.find((p) => p.id === payId);
+    if (!pay) return;
+    openModal(isCopy ? 'Receipt (Reprint)' : 'Receipt', `
       <div class="form-stack">
-        <div style="text-align:center;border-bottom:1px dashed var(--border);padding-bottom:10px;">
-          <h2 style="margin-bottom:2px;">${esc(db.settings.bizName || 'Japan Kade')}</h2>
-          <small style="color:var(--text-muted)">${esc(db.settings.bizAddress || '')} · ${esc(db.settings.bizPhone || '')}</small>
-        </div>
-        <div class="stat-row"><span>Receipt ID</span><strong>${pay.id}</strong></div>
-        <div class="stat-row"><span>Agreement Card Code</span><strong>${esc(c.agreementCode || '-')}</strong></div>
-        <div class="stat-row"><span>Date</span><strong>${pay.date}</strong></div>
-        <div class="stat-row"><span>Customer</span><strong>${esc(cus.name)} (${esc(cus.nic)})</strong></div>
-        <div class="stat-row"><span>Item</span><strong>${esc(c.itemName)}</strong></div>
-        <div class="stat-row"><span>Amount Paid (${pay.method})</span><strong style="color:var(--success);font-size:1.1rem;">${fmtMoney(pay.amount)}</strong></div>
-        <div class="stat-row"><span>Remaining Balance</span><strong>${fmtMoney(newBal)}</strong></div>
-        <div style="display:flex;gap:8px;margin-top:8px;">
-          <button class="btn btn-primary" onclick="window.print()" style="flex:1;">🖨 Print Receipt</button>
-          <button class="btn btn-outline" onclick="document.getElementById('modalCloseBtn').click()" style="flex:1;">Done</button>
-        </div>
+        ${receiptHtml(pay, isCopy)}
+        <button type="button" class="btn btn-primary" id="printReceiptBtn">Print (A5)</button>
       </div>
-    `);
+    `, (body) => {
+      body.querySelector('#printReceiptBtn').addEventListener('click', () => {
+        printHtmlDirect(`<!DOCTYPE html><meta charset="UTF-8"><title>Receipt</title><style>
+          @page { size: A5 portrait; margin: 9mm; }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; }
+          .rc { display: flex; flex-direction: column; gap: 4mm; min-height: 188mm; }
+          .rc-head { display: flex; justify-content: space-between; align-items: center; gap: 4mm; padding: 4.5mm 5mm; border-radius: 3mm; background: linear-gradient(135deg, #0d223a 0%, #1d4466 60%, #2f6187 100%); color: #fff; }
+          .rc-head h2 { margin: 0 0 1mm; font-size: 15pt; font-weight: 800; }
+          .rc-head p { margin: 0; font-size: 8.5pt; color: rgba(255,255,255,0.86); }
+          .rc-badge { font-size: 7.5pt; font-weight: 800; letter-spacing: 0.05em; padding: 1.5mm 3mm; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; white-space: nowrap; }
+          .rc-badge.is-copy { background: rgba(245,158,11,0.28); border-color: #fcd34d; color: #fef3c7; }
+          .rc-hero { display: flex; justify-content: space-between; align-items: center; padding: 3.5mm 4.5mm; border-radius: 2.5mm; background: #f1f6fa; border: 1px solid #cbd9e6; }
+          .rc-hero-label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+          .rc-hero-amt { font-size: 17pt; font-weight: 800; color: #059669; margin-top: 0.5mm; }
+          .rc-hero-meta { text-align: right; font-size: 8.5pt; color: #475569; }
+          .rc-hero-method { display: inline-block; padding: 0.8mm 2.8mm; border-radius: 999px; background: #dcebf5; color: #1d4466; font-weight: 700; font-size: 8pt; margin-bottom: 1mm; }
+          .rc-card { border: 1px solid #cbd9e6; border-radius: 2.5mm; overflow: hidden; }
+          table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+          td { padding: 2.6mm 3.5mm; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+          tr:last-child td { border-bottom: none; }
+          tr:nth-child(even) td { background: #f8fafc; }
+          td + td { text-align: right; }
+          .rc-foot { margin-top: auto; display: flex; flex-direction: column; gap: 3.5mm; }
+          .rc-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; padding-top: 6mm; font-size: 8pt; color: #64748b; text-align: center; }
+          .rc-signs div { border-top: 1px dashed #94a3b8; padding-top: 1.5mm; }
+          .rc-warranty { border: 1.5px solid #dc2626; border-top: 3.5px solid #dc2626; background: #fef2f2; border-radius: 2mm; padding: 2.5mm 3mm; color: #dc2626; font-weight: 700; text-align: center; font-size: 9.5pt; }
+          .rc-thanks { text-align: center; font-size: 8pt; color: #64748b; }
+          .rc-powered { text-align: center; font-size: 7.5pt; color: #64748b; letter-spacing: 0.04em; padding-top: 2mm; border-top: 1px dashed #cbd5e1; }
+        </style>${receiptHtml(pay, isCopy)}`);
+      });
+    });
+  }
+
+  function reprintReceipt(payId) {
+    requireAdminPassword('Reprint Receipt', 'Enter the Admin password to reprint this receipt.', '', () => {
+      logSystem('admin', 'Receipt Reprinted', payId);
+      saveDB();
+      openReceipt(payId, true);
+    }, 'Reprint', 'btn-primary');
   }
 
   function openContractDetails(contractId) {
@@ -2039,7 +3166,7 @@
         ${pays.length ? `
           <table>
             <thead><tr><th>Date</th><th>Amount</th><th>Method</th><th>Note</th><th>Action</th></tr></thead>
-            <tbody>${pays.map((p) => `<tr><td>${p.date}</td><td><strong>${fmtMoney(p.amount)}</strong></td><td>${p.method}</td><td>${esc(p.note)}</td><td><button class="btn btn-danger-outline btn-xs" onclick="app.deletePayment('${p.id}')">Void</button></td></tr>`).join('')}</tbody>
+            <tbody>${pays.map((p) => `<tr><td>${p.date}</td><td><strong>${fmtMoney(p.amount)}</strong></td><td>${p.method}</td><td>${esc(p.note)}</td><td><button class="btn btn-danger-outline btn-xs" onclick="app.deletePayment('${p.id}')">Void</button> <button class="btn btn-outline btn-xs" onclick="app.reprintReceipt('${p.id}')">Reprint</button></td></tr>`).join('')}</tbody>
           </table>
         ` : '<p style="color:var(--text-muted);font-size:0.85rem;">No installment payments recorded yet.</p>'}
       </div>
@@ -2211,7 +3338,29 @@
       <div>Est. Profit: <strong style="color:var(--success)">${fmtMoney(totalSell - totalCost)}</strong></div>
     `;
 
-    const allLogs = db.systemLogs || [];
+    const sum = (list, fn) => list.reduce((t, x) => t + (Number(fn(x)) || 0), 0);
+    const profSumEl = document.getElementById('repProfitSummary');
+    if (profSumEl) {
+      profSumEl.innerHTML = `
+        <div>Cash Sale Profit: <strong>${fmtMoney(sum(db.payments.filter((p) => p.saleType === 'cash'), (p) => p.amount - p.cost))}</strong></div>
+        <div>Item Markup: <strong>${fmtMoney(sum(db.contracts, (c) => c.sellingPrice - c.purchasePrice))}</strong></div>
+        <div>Interest: <strong>${fmtMoney(sum(db.contracts, (c) => c.totalInterest))}</strong></div>
+        <div>Expected Profit: <strong style="color:var(--success)">${fmtMoney(sum(db.contracts, (c) => c.sellingPrice - c.purchasePrice + c.totalInterest) + sum(db.payments.filter((p) => p.saleType === 'cash'), (p) => p.amount - p.cost))}</strong></div>
+        <div>Stock Value (cost): <strong>${fmtMoney(sum(db.items, (i) => i.purchasePrice * i.stock))}</strong></div>
+      `;
+    }
+
+    const sales = db.payments.filter((p) => p.saleType === 'cash').sort((a, b) => b.date.localeCompare(a.date));
+    const cashSalesEl = document.getElementById('repCashSales');
+    if (cashSalesEl) {
+      cashSalesEl.innerHTML = sales.length ? `
+        <table>
+          <thead><tr><th>Date</th><th>Item</th><th>Qty</th><th>Total</th><th>Customer</th><th></th></tr></thead>
+          <tbody>${sales.map((p) => `<tr><td>${esc(p.date)}</td><td>${esc(p.itemName)}</td><td>${p.qty}</td><td><strong>${fmtMoney(p.amount)}</strong></td><td>${esc(p.customerName || '-')}</td><td><button class="btn btn-outline btn-xs" onclick="app.reprintReceipt('${p.id}')">Reprint</button> <button class="btn btn-danger-outline btn-xs" onclick="app.cancelCashSale('${p.id}')">Cancel</button></td></tr>`).join('')}</tbody>
+        </table>` : '<div class="empty-state">No cash sales yet.</div>';
+    }
+
+    const allLogs = getAllSystemLogsCombined();
     const adminLogs = allLogs.filter((l) => l.category === 'admin' || l.category === 'security').length;
     const payLogs = allLogs.filter((l) => l.category === 'payment').length;
     const sysSumEl = document.getElementById('repSysLogSummary');
@@ -2219,7 +3368,7 @@
       sysSumEl.innerHTML = `
         <div>Total Log Events: <strong>${allLogs.length}</strong></div>
         <div>Payments Logged: <strong style="color:var(--success)">${payLogs}</strong></div>
-        <div>Admin / Security: <strong style="color:var(--danger)">${adminLogs}</strong></div>
+        <div>Admin &amp; Logins: <strong style="color:var(--danger)">${adminLogs}</strong></div>
         <div>Today's Events: <strong>${allLogs.filter((l) => l.date === todayISO()).length}</strong></div>
       `;
     }
@@ -2227,8 +3376,30 @@
     renderReportPreview();
   }
 
+  function getAllSystemLogsCombined() {
+    const base = Array.isArray(db.systemLogs) ? db.systemLogs.slice() : [];
+    const authEntries = (cloudState.mode === 'cloud' && Array.isArray(cloudState.authLogs) ? cloudState.authLogs : []).map((a) => {
+      const dt = new Date(a.created_at);
+      const y = dt.getFullYear();
+      const m = String(dt.getMonth() + 1).padStart(2, '0');
+      const d = String(dt.getDate()).padStart(2, '0');
+      const dateStr = Number.isNaN(y) ? todayISO() : `${y}-${m}-${d}`;
+      const timeStr = Number.isNaN(dt.getTime()) ? '' : dt.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+      return {
+        id: a.id || uid('alog'),
+        category: 'security',
+        date: dateStr,
+        time: timeStr,
+        action: a.action,
+        detail: `${a.actor_email || 'system'} — ${a.detail || ''}`,
+        amount: null,
+      };
+    });
+    return [...authEntries, ...base].sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  }
+
   function getFilteredSystemLogs(cat = 'all', date = '') {
-    return (db.systemLogs || []).filter((l) => {
+    return getAllSystemLogsCombined().filter((l) => {
       if (date && l.date !== date) return false;
       if (cat === 'all') return true;
       if (cat === 'admin') return l.category === 'admin' || l.category === 'security';
@@ -2662,13 +3833,21 @@
     });
 
     document.getElementById('dismissDemoBtn')?.addEventListener('click', () => {
+      if (!isCloudAdmin()) {
+        toast('Only Admin can clear demo data.');
+        return;
+      }
       clearDemoDataIfNeeded();
-      saveDB();
+      saveDB({ replaceAll: true, force: true });
       renderAll();
       toast('Sample demo data cleared.');
     });
 
     document.getElementById('loadDemoBtn').addEventListener('click', () => {
+      if (!isCloudAdmin()) {
+        toast('Only Admin can load sample demo data.');
+        return;
+      }
       if (confirm('Load sample demo data? This will replace current records.')) {
         const prevPwd = String(db.settings?.adminPassword || '1234');
         const prevAuto = db.settings?.autoBackupEnabled !== false;
@@ -2677,7 +3856,7 @@
         db.settings.adminPassword = prevPwd;
         db.settings.autoBackupEnabled = prevAuto;
         db.settings.lastAutoBackupDate = prevAutoDate;
-        saveDB();
+        saveDB({ replaceAll: true, force: true });
         renderAll();
         toast('Demo data loaded!');
       }
@@ -2699,7 +3878,7 @@
             activities: [],
             systemLogs: db.systemLogs || [],
           };
-          saveDB();
+          saveDB({ replaceAll: true, force: true });
           renderAll();
           toast('All data cleared.');
         }
@@ -2713,19 +3892,856 @@
       const cf = document.getElementById('confirmAdminPwd').value;
       const actual = String(db.settings?.adminPassword || '1234');
       if (cur !== actual) {
-        toast('Current Admin Password is incorrect!');
+        toast('Current Local PIN is incorrect!');
         return;
       }
       if (nw !== cf) {
-        toast('New passwords do not match!');
+        toast('New PINs do not match!');
         return;
       }
       db.settings.adminPassword = nw;
-      logSystem('security', 'Admin Password Changed', 'Administrator updated the security password');
+      logSystem('security', 'Local PIN Changed', 'Updated local offline security PIN');
       saveDB();
       document.getElementById('adminPasswordForm').reset();
-      toast('Admin Password updated!');
+      toast('Local Security PIN updated!');
     });
+
+    // Orbis Cashflow Auth & Quick PIN Event Bindings
+    document.getElementById('btnOrbisLang')?.addEventListener('click', toggleOrbisLang);
+
+    document.getElementById('toggleLoginPwdBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('loginPassword');
+      const btn = document.getElementById('toggleLoginPwdBtn');
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('toggleSetupPwdBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('setupPassword');
+      const btn = document.getElementById('toggleSetupPwdBtn');
+      if (!inp) return;
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      if (btn) btn.textContent = show ? 'Hide' : 'Show';
+    });
+
+    document.getElementById('btnOrbisToSignup')?.addEventListener('click', () => {
+      showAuthOverlay('authSignupForm');
+      setTimeout(() => document.getElementById('setupName')?.focus(), 80);
+    });
+
+    document.getElementById('btnOrbisToLogin')?.addEventListener('click', () => {
+      if (!cloudState.initialized) return;
+      showAuthOverlay('authLoginForm');
+      setTimeout(() => document.getElementById('loginEmail')?.focus(), 80);
+    });
+
+    document.getElementById('btnSwitchToPin')?.addEventListener('click', () => {
+      showAuthOverlay('formOrbisPin');
+      setTimeout(() => document.getElementById('orbisPinInput')?.focus(), 80);
+    });
+
+    document.getElementById('btnOrbisPinToEmail')?.addEventListener('click', () => {
+      sessionStorage.removeItem('japan_kade_pin_locked');
+      showAuthOverlay('authLoginForm', 'Sign in with Email & Password');
+      setTimeout(() => document.getElementById('loginEmail')?.focus(), 80);
+    });
+
+    document.getElementById('authSignupForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authSetupError');
+      const okEl = document.getElementById('authSetupSuccess');
+      const btn = document.getElementById('setupSubmitBtn');
+      errEl.style.display = 'none';
+      if (okEl) okEl.style.display = 'none';
+
+      const name = document.getElementById('setupName').value.trim();
+      const email = document.getElementById('setupEmail').value.trim();
+      const password = document.getElementById('setupPassword').value;
+
+      btn.disabled = true;
+      const isFirstSetup = !cloudState.initialized;
+      btn.textContent = isFirstSetup ? 'Creating Admin Account...' : 'Submitting Account Request...';
+      try {
+        if (isFirstSetup) {
+          const res = await apiFetch('/api/auth/setup', {
+            method: 'POST',
+            body: JSON.stringify({ name, email, password }),
+          });
+          setAuthToken(res.token, true);
+          cloudState.initialized = true;
+          await enterCloudSession();
+          toast(`Welcome, ${res.user.name}! Cloud Admin account created.`);
+        } else {
+          const res = await apiFetch('/api/auth/register-request', {
+            method: 'POST',
+            body: JSON.stringify({ name, email, password }),
+          });
+          document.getElementById('authSignupForm').reset();
+          if (okEl) {
+            okEl.textContent = res.message || 'Account request created! Ask your Shop Admin to approve it in Settings.';
+            okEl.style.display = 'block';
+          }
+        }
+      } catch (err) {
+        errEl.textContent = err.message || 'Could not complete signup.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orbisLang === 'si' ? 'ගිණුම සාදන්න' : 'Create Account';
+      }
+    });
+
+    document.getElementById('authLoginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authLoginError');
+      const btn = document.getElementById('loginSubmitBtn');
+      errEl.style.display = 'none';
+
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const remember = document.getElementById('loginRemember')?.checked !== false;
+
+      btn.disabled = true;
+      btn.textContent = 'Signing in...';
+      try {
+        const res = await apiFetch('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email, password }),
+        });
+        sessionStorage.removeItem('japan_kade_pin_locked');
+        setAuthToken(res.token, remember);
+        document.getElementById('loginPassword').value = '';
+        await enterCloudSession();
+        toast(`Signed in as ${res.user.name}`);
+      } catch (err) {
+        errEl.textContent = err.message || 'Invalid email or password.';
+        errEl.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = orbisLang === 'si' ? 'පිවිසෙන්න' : 'Sign in';
+      }
+    });
+
+    document.getElementById('formOrbisPin')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('authPinError');
+      const pinInp = document.getElementById('orbisPinInput');
+      const btn = document.getElementById('pinSubmitBtn');
+      errEl.style.display = 'none';
+      const userId = cloudState.user?.id || cloudState.lockedUserId;
+      if (!userId || !getAuthToken()) {
+        showAuthOverlay('authLoginForm', 'Session expired — sign in with Email', true);
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Unlocking...';
+      try {
+        const ok = await verifyStoredQuickPin(userId, pinInp.value.trim());
+        if (!ok) {
+          errEl.textContent = 'Incorrect Quick PIN. Try again or use Email & Password.';
+          errEl.style.display = 'block';
+          pinInp.value = '';
+          return;
+        }
+        sessionStorage.removeItem('japan_kade_pin_locked');
+        pinInp.value = '';
+        await enterCloudSession();
+        toast(`Unlocked workspace (${cloudState.user?.name || 'User'})`);
+      } catch (err) {
+        if (err.status === 401) {
+          handleSessionExpired('Session expired. Please sign in with Email.');
+        } else {
+          errEl.textContent = err.message || 'Could not unlock.';
+          errEl.style.display = 'block';
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Workspace →';
+      }
+    });
+
+    document.getElementById('authRetryBtn')?.addEventListener('click', () => initializeAuthAndBoot());
+    document.getElementById('authUseOfflineBtn')?.addEventListener('click', enterOfflineMode);
+    document.getElementById('authOfflineBypassBtn')?.addEventListener('click', enterOfflineMode);
+
+    document.getElementById('authSaveCloudUrlBtn')?.addEventListener('click', () => {
+      const inp = document.getElementById('authCloudUrlInput');
+      if (inp) setStoredCloudUrl(inp.value);
+      initializeAuthAndBoot();
+    });
+
+    document.getElementById('sidebarLogoutBtn')?.addEventListener('click', signOutCloud);
+    document.getElementById('settingsSignOutBtn')?.addEventListener('click', () => {
+      if (cloudState.mode === 'cloud') signOutCloud();
+      else initializeAuthAndBoot();
+    });
+
+    document.getElementById('lockScreenBtn')?.addEventListener('click', lockWorkspaceWithQuickPin);
+    document.getElementById('settingsLockNowBtn')?.addEventListener('click', lockWorkspaceWithQuickPin);
+
+    document.getElementById('reminderSettingsForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      db.settings.reminderTime = document.getElementById('setReminderTime')?.value || '09:00';
+      db.settings.idleLockMinutes = Number(document.getElementById('setIdleLockMinutes')?.value ?? 5);
+      saveDB();
+      resetIdleTimer();
+      renderSettings();
+      toast('Reminder & idle lock settings saved!');
+    });
+
+    document.getElementById('btnEnableBrowserNotify')?.addEventListener('click', async () => {
+      if (typeof Notification === 'undefined') {
+        toast('Browser notifications are not supported in this browser.');
+        return;
+      }
+      const res = await Notification.requestPermission();
+      renderSettings();
+      toast(res === 'granted' ? 'Browser collection alerts enabled!' : `Notification permission: ${res}`);
+    });
+
+    document.getElementById('btnTestReminderAlert')?.addEventListener('click', () => {
+      sendDailyCollectionNotification(true);
+    });
+
+    document.getElementById('formSetQuickPin')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (cloudState.mode !== 'cloud' || !cloudState.user) return;
+      const pin = document.getElementById('secQuickPin').value.trim();
+      if (!/^\d{4,6}$/.test(pin)) {
+        toast('Quick PIN must be 4 to 6 digits (numbers only).');
+        return;
+      }
+      await saveStoredQuickPin(cloudState.user.id, pin);
+      document.getElementById('formSetQuickPin').reset();
+      renderCloudAndAccessSettings();
+      toast('Quick PIN saved for this device!');
+    });
+
+    document.getElementById('btnClearQuickPin')?.addEventListener('click', () => {
+      if (!cloudState.user) return;
+      clearStoredQuickPin(cloudState.user.id);
+      sessionStorage.removeItem('japan_kade_pin_locked');
+      renderCloudAndAccessSettings();
+      toast('Quick PIN removed from this device.');
+    });
+
+    document.getElementById('cloudSyncPill')?.addEventListener('click', () => {
+      if (currentView === 'settings' && cloudState.mode === 'cloud') manualSyncNow();
+      else navigate('settings');
+    });
+
+    document.getElementById('manualSyncNowBtn')?.addEventListener('click', manualSyncNow);
+    document.getElementById('pullFromCloudBtn')?.addEventListener('click', manualSyncNow);
+    document.getElementById('pushLocalToCloudBtn')?.addEventListener('click', pushLocalBackupDataToCloud);
+    document.getElementById('saveCloudSnapshotBtn')?.addEventListener('click', async () => {
+      if (cloudState.mode !== 'cloud') return;
+      try {
+        await syncQueue;
+        const res = await apiFetch('/api/backups', {
+          method: 'POST',
+          body: JSON.stringify({ date: todayISO() }),
+        });
+        cloudState.cloudBackups = res.cloudBackups || [];
+        renderCloudAndAccessSettings();
+        toast('Cloud daily snapshot saved to Cloudflare D1!');
+      } catch (err) {
+        toast(err.message || 'Could not save cloud snapshot.');
+      }
+    });
+
+    document.getElementById('userPasswordForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (cloudState.mode !== 'cloud') return;
+      const curPwd = document.getElementById('curUserPwd').value;
+      const newPwd = document.getElementById('newUserPwd').value;
+      const confPwd = document.getElementById('confirmUserPwd').value;
+      if (newPwd !== confPwd) {
+        toast('New passwords do not match!');
+        return;
+      }
+      try {
+        await apiFetch('/api/auth/change-password', {
+          method: 'POST',
+          body: JSON.stringify({ currentPassword: curPwd, newPassword: newPwd }),
+        });
+        document.getElementById('userPasswordForm').reset();
+        await loadCloudUsersAndLogs();
+        renderCloudAndAccessSettings();
+        toast('Login password updated securely!');
+      } catch (err) {
+        toast(err.message || 'Could not update password.');
+      }
+    });
+
+    document.getElementById('addUserBtn')?.addEventListener('click', openAddUserModal);
+    document.getElementById('openFullAuditLogsBtn')?.addEventListener('click', openSystemLogReportModal);
+
+    document.getElementById('cloudUrlSettingsForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const inp = document.getElementById('setCloudApiUrl');
+      const nextUrl = setStoredCloudUrl(inp?.value || DEFAULT_CLOUD_URL);
+      try {
+        const res = await apiFetch('/api/health');
+        toast(`Connected to ${res.service} (${res.database}) at ${nextUrl}`);
+        if (cloudState.mode === 'offline') initializeAuthAndBoot();
+      } catch (err) {
+        toast(`Saved URL, but connection check failed: ${err.message}`);
+      }
+    });
+
+    ['mousemove', 'mousedown', 'keydown', 'touchstart'].forEach((evt) => {
+      document.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
+  }
+
+  // Orbis Bilingual Helper & Quick PIN Helpers
+  let orbisLang = 'en';
+  const ORBIS_STRINGS = {
+    en: {
+      langBtn: '🌐 සිංහල',
+      loginHeroTitle: 'WELCOME BACK',
+      loginHeroSub: 'YOUR INSTALLMENT WORKSPACE, IN ONE PLACE',
+      signupHeroTitle: 'HELLO, FRIEND',
+      signupHeroSub: 'CREATE YOUR ACCOUNT',
+      pinHeroTitle: 'QUICK UNLOCK',
+      pinHeroSub: 'ENTER YOUR WORKSPACE PIN',
+      signInTitle: 'Sign in',
+      signInSub: 'Sign in to your Japan Kade cloud workspace',
+      signInBtn: 'Sign in',
+      keepSignedIn: 'Keep me signed in',
+      newUserPrompt: 'New user?',
+      createAccountLink: 'Create Account',
+      createAccountTitle: 'Create Account',
+      createAccountBtn: 'Create Account',
+      haveAccountPrompt: 'Already have an account?',
+      signInLink: 'Sign in',
+    },
+    si: {
+      langBtn: '🌐 English',
+      loginHeroTitle: 'ආයුබෝවන්',
+      loginHeroSub: 'ඔබේ වාරික සහ විදුලි බඩු ව්‍යාපාර පද්ධතිය',
+      signupHeroTitle: 'සාදරයෙන් පිළිගනිමු',
+      signupHeroSub: 'නව ගිණුමක් සාදන්න',
+      pinHeroTitle: 'ඉක්මන් පිවිසුම',
+      pinHeroSub: 'ඔබේ රහස් PIN අංකය ඇතුළත් කරන්න',
+      signInTitle: 'පිවිසෙන්න',
+      signInSub: 'ඔබේ Japan Kade Cloud ගිණුමට පිවිසෙන්න',
+      signInBtn: 'පිවිසෙන්න',
+      keepSignedIn: 'මෙම උපාංගයේ පිවිසී සිටින්න',
+      newUserPrompt: 'නව පරිශීලකයෙක්ද?',
+      createAccountLink: 'ගිණුමක් සාදන්න',
+      createAccountTitle: 'නව ගිණුමක්',
+      createAccountBtn: 'ගිණුම සාදන්න',
+      haveAccountPrompt: 'දැනටමත් ගිණුමක් තිබේද?',
+      signInLink: 'පිවිසෙන්න',
+    },
+  };
+
+  function applyOrbisLanguage(activePanel = null) {
+    const dict = ORBIS_STRINGS[orbisLang] || ORBIS_STRINGS.en;
+    const btn = document.getElementById('btnOrbisLang');
+    if (btn) btn.textContent = dict.langBtn;
+    document.querySelectorAll('[data-auth-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-auth-i18n');
+      if (dict[k]) el.textContent = dict[k];
+    });
+    const card = document.getElementById('orbisCard');
+    const isSignup = activePanel ? activePanel === 'authSignupForm' : card?.classList.contains('mode-signup');
+    const isPin = activePanel === 'formOrbisPin';
+    const titleEl = document.getElementById('orbisHeroTitle');
+    const subEl = document.getElementById('orbisHeroSub');
+    if (titleEl && subEl) {
+      if (isPin) {
+        titleEl.textContent = dict.pinHeroTitle;
+        subEl.textContent = dict.pinHeroSub;
+      } else if (isSignup) {
+        titleEl.textContent = dict.signupHeroTitle;
+        subEl.textContent = dict.signupHeroSub;
+      } else {
+        titleEl.textContent = dict.loginHeroTitle;
+        subEl.textContent = dict.loginHeroSub;
+      }
+    }
+  }
+
+  function toggleOrbisLang() {
+    orbisLang = orbisLang === 'en' ? 'si' : 'en';
+    applyOrbisLanguage();
+  }
+
+  function quickPinStorageKey(userId) {
+    return `japan_kade_quick_pin_${userId}`;
+  }
+
+  function hasStoredQuickPin(userId) {
+    if (!userId) return false;
+    try { return Boolean(localStorage.getItem(quickPinStorageKey(userId))); } catch { return false; }
+  }
+
+  async function sha256HexClient(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function saveStoredQuickPin(userId, pin) {
+    const saltBytes = crypto.getRandomValues(new Uint8Array(8));
+    const salt = Array.from(saltBytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+    const hash = await sha256HexClient(`${salt}:${userId}:${pin}`);
+    localStorage.setItem(quickPinStorageKey(userId), JSON.stringify({ salt, hash }));
+  }
+
+  function clearStoredQuickPin(userId) {
+    localStorage.removeItem(quickPinStorageKey(userId));
+  }
+
+  async function verifyStoredQuickPin(userId, pin) {
+    const raw = localStorage.getItem(quickPinStorageKey(userId));
+    if (!raw) return false;
+    const parsed = JSON.parse(raw);
+    const actual = await sha256HexClient(`${parsed.salt}:${userId}:${pin}`);
+    return actual === parsed.hash;
+  }
+
+  let idleLockTimerId = null;
+  function resetIdleTimer() {
+    if (idleLockTimerId) clearTimeout(idleLockTimerId);
+    if (cloudState.mode !== 'cloud' || !cloudState.user) return;
+    if (document.body.classList.contains('auth-locked')) return;
+    const mins = Number(db.settings?.idleLockMinutes ?? 5);
+    if (!mins || mins <= 0) return;
+    if (!hasStoredQuickPin(cloudState.user.id)) return;
+    idleLockTimerId = setTimeout(() => {
+      lockWorkspaceWithQuickPin(true);
+    }, mins * 60 * 1000);
+  }
+
+  function lockWorkspaceWithQuickPin(isIdle = false) {
+    if (cloudState.mode !== 'cloud' || !cloudState.user) return;
+    if (!hasStoredQuickPin(cloudState.user.id)) {
+      toast('Set a 4–6 digit Quick PIN in Account & Security first.');
+      return;
+    }
+    cloudState.lockedUserId = cloudState.user.id;
+    sessionStorage.setItem('japan_kade_pin_locked', '1');
+    const caption = document.getElementById('pinUserCaption');
+    if (caption) caption.textContent = `Locked for ${cloudState.user.name} (${cloudState.user.email})`;
+    showAuthOverlay('formOrbisPin', isIdle ? 'Auto-locked after idle timeout' : 'Workspace Locked with Quick PIN');
+    setTimeout(() => document.getElementById('orbisPinInput')?.focus(), 80);
+  }
+
+  function sendDailyCollectionNotification(isTest = false) {
+    const dueList = db.contracts.map((c) => ({ c, ev: evaluateContract(c), cus: getCustomer(c.customerId) }))
+      .filter((x) => x.ev.balance > 0 && x.ev.isDueToday && !hasPaidToday(x.c.id));
+    const totalAmt = dueList.reduce((s, x) => s + Math.min(x.ev.balance, x.c.monthlyInstallment), 0);
+    const bodyText = dueList.length
+      ? `${dueList.length} collection(s) due today — Target: ${fmtMoney(totalAmt)}`
+      : 'All installment collections are up to date for today!';
+    if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+      new Notification(`${db.settings?.bizName || 'Japan Kade'} — Daily Collections`, { body: bodyText });
+    }
+    if (isTest || typeof Notification === 'undefined' || Notification.permission !== 'granted') {
+      toast(`🔔 ${bodyText}`);
+    }
+  }
+
+  // Cloud Session & Auth Overlay Controllers
+  function showAuthOverlay(panelName, statusText = '', isError = false) {
+    document.body.classList.add('auth-locked');
+    const overlay = document.getElementById('authOverlay');
+    if (overlay) overlay.classList.add('open');
+
+    const card = document.getElementById('orbisCard');
+    if (card) {
+      card.classList.toggle('mode-login', panelName !== 'authSignupForm');
+      card.classList.toggle('mode-signup', panelName === 'authSignupForm');
+    }
+
+    const urlInp = document.getElementById('authCloudUrlInput');
+    if (urlInp) urlInp.value = cloudState.url;
+
+    const pill = document.getElementById('authServerStatus');
+    if (pill && statusText) {
+      pill.innerHTML = `<span class="sync-dot ${isError ? 'error' : (panelName === 'authLoadingPanel' ? 'syncing' : 'synced')}"></span><span>${esc(statusText)}</span>`;
+    }
+
+    const subEl = document.getElementById('signupSubtitle');
+    const loginRow = document.getElementById('signupToLoginRow');
+    if (subEl) {
+      subEl.textContent = cloudState.initialized
+        ? 'Request staff login (Admin approval required in Settings)'
+        : 'Create your private Shop Owner Admin account';
+    }
+    if (loginRow) {
+      loginRow.style.display = cloudState.initialized ? '' : 'none';
+    }
+
+    const pinSwitch = document.getElementById('btnSwitchToPin');
+    if (pinSwitch) {
+      const canPin = Boolean(getAuthToken() && (cloudState.user?.id || cloudState.lockedUserId) && hasStoredQuickPin(cloudState.user?.id || cloudState.lockedUserId));
+      pinSwitch.style.display = canPin ? 'inline-block' : 'none';
+    }
+
+    ['authLoadingPanel', 'authSignupForm', 'authLoginForm', 'formOrbisPin', 'authOfflinePanel'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = id === panelName ? '' : 'none';
+    });
+
+    applyOrbisLanguage(panelName);
+  }
+
+  function hideAuthOverlay() {
+    document.body.classList.remove('auth-locked');
+    const overlay = document.getElementById('authOverlay');
+    if (overlay) overlay.classList.remove('open');
+    resetIdleTimer();
+  }
+
+  function handleSessionExpired(msg) {
+    setAuthToken('');
+    sessionStorage.removeItem('japan_kade_pin_locked');
+    cloudState.user = null;
+    cloudState.users = [];
+    cloudState.authLogs = [];
+    cloudState.cloudBackups = [];
+    cloudState.lastSyncedSnapshot = null;
+    cloudState.syncStatus = 'idle';
+    db = createEmptyDB();
+    updateCloudSyncUI();
+    showAuthOverlay('authLoginForm', msg || 'Session expired — sign in again', true);
+    const errEl = document.getElementById('authLoginError');
+    if (errEl && msg) {
+      errEl.textContent = msg;
+      errEl.style.display = 'block';
+    }
+  }
+
+  function applyBootstrapPayload(data) {
+    const cloudDb = data.db && typeof data.db === 'object' ? data.db : {};
+    const prevLocalSettings = (() => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}').settings || {}; } catch { return {}; }
+    })();
+
+    db = normalizeDB({
+      settings: {
+        ...cloudDb.settings,
+        lastAutoBackupDate: cloudDb.settings?.lastAutoBackupDate || prevLocalSettings.lastAutoBackupDate || '',
+      },
+      items: Array.isArray(cloudDb.items) ? cloudDb.items : [],
+      customers: Array.isArray(cloudDb.customers) ? cloudDb.customers : [],
+      contracts: Array.isArray(cloudDb.contracts) ? cloudDb.contracts : [],
+      payments: Array.isArray(cloudDb.payments) ? cloudDb.payments : [],
+      activities: Array.isArray(cloudDb.activities) ? cloudDb.activities : [],
+      systemLogs: Array.isArray(cloudDb.systemLogs) ? cloudDb.systemLogs : [],
+    });
+
+    cloudState.mode = 'cloud';
+    cloudState.user = data.user || cloudState.user;
+    cloudState.revision = Number(data.revision || 0);
+    cloudState.updatedAt = data.updatedAt || null;
+    cloudState.updatedBy = data.updatedBy || null;
+    cloudState.cloudBackups = Array.isArray(data.cloudBackups) ? data.cloudBackups : [];
+    if (Array.isArray(data.authLogs)) cloudState.authLogs = data.authLogs;
+    cloudState.lastSyncedSnapshot = captureSnapshot(db);
+    cloudState.pendingDirty = false;
+    cloudState.syncStatus = 'synced';
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    updateCloudSyncUI();
+    renderAll();
+  }
+
+  async function loadCloudUsersAndLogs() {
+    if (cloudState.mode !== 'cloud' || cloudState.user?.role !== 'admin') return;
+    try {
+      const res = await apiFetch('/api/users');
+      cloudState.users = res.users || [];
+      cloudState.authLogs = res.authLogs || [];
+    } catch {
+      // Ignore transient errors
+    }
+  }
+
+  async function ensureDailyCloudBackup() {
+    if (cloudState.mode !== 'cloud' || !cloudState.user) return;
+    if (db.settings?.demoActive) return;
+    const hasData = db.customers.length > 0 || db.items.length > 0 || db.contracts.length > 0;
+    if (!hasData) return;
+    const today = todayISO();
+    if ((cloudState.cloudBackups || []).some((b) => b.date === today)) return;
+    try {
+      const res = await apiFetch('/api/backups', {
+        method: 'POST',
+        body: JSON.stringify({ date: today }),
+      });
+      cloudState.cloudBackups = res.cloudBackups || cloudState.cloudBackups;
+      if (currentView === 'settings') renderCloudAndAccessSettings();
+    } catch {
+      // Ignore non-fatal background snapshot error
+    }
+  }
+
+  async function enterCloudSession() {
+    const existingLocalReal = hasNonDemoLocalRecords();
+    const data = await apiFetch('/api/bootstrap');
+    applyBootstrapPayload(data);
+    hideAuthOverlay();
+    if (cloudState.user?.role === 'admin') {
+      await loadCloudUsersAndLogs();
+      if (currentView === 'settings') renderCloudAndAccessSettings();
+    }
+    if (cloudState.revision === 0 && existingLocalReal && isCloudAdmin() && !migrationPromptShown) {
+      migrationPromptShown = true;
+      promptLocalMigration(existingLocalReal);
+    }
+    setTimeout(ensureDailyCloudBackup, 1600);
+    setTimeout(checkDailyAutoBackup, 1800);
+  }
+
+  function enterOfflineMode() {
+    cloudState.mode = 'offline';
+    cloudState.user = null;
+    cloudState.syncStatus = 'offline';
+    cloudState.lastSyncedSnapshot = null;
+    db = normalizeDB(loadDB());
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    hideAuthOverlay();
+    updateCloudSyncUI();
+    renderAll();
+    setTimeout(checkDailyAutoBackup, 1200);
+    toast('Opened in Local Offline Mode (data stays in this browser only).');
+  }
+
+  async function signOutCloud() {
+    if (cloudState.mode === 'cloud' && getAuthToken()) {
+      try {
+        await syncQueue;
+        await apiFetch('/api/auth/logout', { method: 'POST' });
+      } catch {
+        // Proceed with local cleanup even if network fails
+      }
+      if (!cloudState.pendingDirty) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+    setAuthToken('');
+    sessionStorage.removeItem('japan_kade_pin_locked');
+    cloudState.user = null;
+    cloudState.lockedUserId = null;
+    cloudState.users = [];
+    cloudState.authLogs = [];
+    cloudState.cloudBackups = [];
+    cloudState.lastSyncedSnapshot = null;
+    cloudState.revision = 0;
+    db = createEmptyDB();
+    updateCloudSyncUI();
+    renderAll();
+    initializeAuthAndBoot();
+  }
+
+  async function manualSyncNow() {
+    if (cloudState.mode !== 'cloud' || !cloudState.user) return;
+    try {
+      cloudState.syncStatus = 'syncing';
+      updateCloudSyncUI();
+      if (cloudState.pendingDirty) {
+        await performCloudSync();
+      }
+      const fresh = await apiFetch('/api/bootstrap');
+      applyBootstrapPayload(fresh);
+      if (cloudState.user?.role === 'admin') await loadCloudUsersAndLogs();
+      if (currentView === 'settings') renderCloudAndAccessSettings();
+      toast(`Cloud synced! Revision #${cloudState.revision}`);
+    } catch (err) {
+      if (err.status === 401) {
+        handleSessionExpired('Session expired. Please sign in again.');
+        return;
+      }
+      cloudState.syncStatus = 'error';
+      updateCloudSyncUI();
+      toast(`Sync failed: ${err.message}`);
+    }
+  }
+
+  async function pollCloudRevision() {
+    if (cloudState.mode !== 'cloud' || !cloudState.user || isSyncInFlight || cloudState.pendingDirty) return;
+    try {
+      const rev = await apiFetch('/api/revision');
+      if (rev.user) cloudState.user = rev.user;
+      if (Number(rev.revision) > cloudState.revision) {
+        const fresh = await apiFetch('/api/bootstrap');
+        applyBootstrapPayload(fresh);
+        if (cloudState.user?.role === 'admin') await loadCloudUsersAndLogs();
+        toast(`↻ Cloud updated${rev.updatedBy ? ` by ${rev.updatedBy}` : ''}`);
+      }
+    } catch (err) {
+      if (err.status === 401) {
+        handleSessionExpired('Your session expired or access was disabled.');
+      }
+    }
+  }
+
+  function promptLocalMigration(localData) {
+    openModal('☁ Local Business Data Detected', `
+      <div class="form-stack">
+        <p style="font-size:0.86rem;color:var(--text-muted);line-height:1.45;">
+          Your Cloud Database is currently empty, and this browser already has saved business data:
+        </p>
+        <div class="calc-preview">
+          <div>Customers: <strong>${localData.customers.length}</strong></div>
+          <div>Electric Items: <strong>${localData.items.length}</strong></div>
+          <div>Contracts: <strong>${localData.contracts.length}</strong></div>
+          <div>Payments: <strong>${localData.payments.length}</strong></div>
+        </div>
+        <p style="font-size:0.82rem;color:var(--text-muted);">
+          Upload these records to Cloudflare D1 so they sync across your PC and phone?
+        </p>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline" style="flex:1;" onclick="document.getElementById('modalCloseBtn').click()">Keep Cloud Empty</button>
+          <button type="button" class="btn btn-primary" id="confirmMigrateLocalBtn" style="flex:1;">↑ Upload to Cloud Now</button>
+        </div>
+      </div>
+    `, (body) => {
+      body.querySelector('#confirmMigrateLocalBtn').addEventListener('click', async () => {
+        db = normalizeDB(localData);
+        logSystem('admin', 'Local Browser Data Uploaded to Cloud', `${db.customers.length} customers, ${db.contracts.length} contracts`);
+        closeModal();
+        renderAll();
+        await performCloudSync({ replaceAll: true, force: true });
+        await ensureDailyCloudBackup();
+        toast('Existing local business data uploaded to Cloudflare D1!');
+      });
+    });
+  }
+
+  function pushLocalBackupDataToCloud() {
+    if (!isCloudAdmin() || cloudState.mode !== 'cloud') return;
+    const localData = hasNonDemoLocalRecords();
+    const targetData = localData || db;
+    openModal('↑ Upload Data to Cloud Database', `
+      <form id="pushLocalCloudForm" class="form-stack">
+        <p style="font-size:0.85rem;color:var(--text-muted);">
+          This will overwrite Cloudflare D1 with the current browser records (<strong>${targetData.customers.length}</strong> customers, <strong>${targetData.items.length}</strong> items, <strong>${targetData.contracts.length}</strong> contracts).
+        </p>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-outline" style="flex:1;" onclick="document.getElementById('modalCloseBtn').click()">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:1;">↑ Push to Cloud Now</button>
+        </div>
+      </form>
+    `, (body) => {
+      body.querySelector('#pushLocalCloudForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        db = normalizeDB(targetData);
+        closeModal();
+        renderAll();
+        await performCloudSync({ replaceAll: true, force: true });
+        await ensureDailyCloudBackup();
+        toast('Cloud database updated!');
+      });
+    });
+  }
+
+  function openAddUserModal() {
+    if (!isCloudAdmin() || cloudState.mode !== 'cloud') {
+      toast('Admin access required.');
+      return;
+    }
+    openModal('👤 Add Email Login User', `
+      <form id="addUserForm" class="form-stack">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="newUsrName" required placeholder="e.g. Kamal Collector" />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="newUsrEmail" required placeholder="staff@example.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Access Role *</label>
+            <select id="newUsrRole">
+              <option value="staff">Staff / Collector (View &amp; Record Payments)</option>
+              <option value="admin">Admin (Full Control &amp; Deletes)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Initial Password * (min 6 chars)</label>
+            <input type="password" id="newUsrPwd" required minlength="6" placeholder="Min 6 characters" />
+          </div>
+        </div>
+        <div id="addUserErr" class="auth-error" style="display:none;"></div>
+        <button type="submit" class="btn btn-primary" id="addUserSubmitBtn">Create User Account</button>
+      </form>
+    `, (body) => {
+      const errEl = body.querySelector('#addUserErr');
+      const btn = body.querySelector('#addUserSubmitBtn');
+      body.querySelector('#addUserForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        errEl.style.display = 'none';
+        btn.disabled = true;
+        btn.textContent = 'Creating...';
+        try {
+          await apiFetch('/api/users', {
+            method: 'POST',
+            body: JSON.stringify({
+              name: body.querySelector('#newUsrName').value.trim(),
+              email: body.querySelector('#newUsrEmail').value.trim(),
+              role: body.querySelector('#newUsrRole').value,
+              password: body.querySelector('#newUsrPwd').value,
+            }),
+          });
+          await loadCloudUsersAndLogs();
+          closeModal();
+          renderCloudAndAccessSettings();
+          toast('User email login created!');
+        } catch (err) {
+          errEl.textContent = err.message || 'Could not create user.';
+          errEl.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Create User Account';
+        }
+      });
+    });
+  }
+
+  async function initializeAuthAndBoot() {
+    showAuthOverlay('authLoadingPanel', `Connecting to ${cloudState.url}...`);
+    updateCloudSyncUI();
+    try {
+      const status = await apiFetch('/api/auth/status');
+      cloudState.initialized = Boolean(status.initialized);
+      if (status.authenticated && status.user) {
+        cloudState.mode = 'cloud';
+        cloudState.user = status.user;
+        cloudState.lockedUserId = status.user.id;
+        if (sessionStorage.getItem('japan_kade_pin_locked') === '1' && hasStoredQuickPin(status.user.id)) {
+          const caption = document.getElementById('pinUserCaption');
+          if (caption) caption.textContent = `Locked for ${status.user.name} (${status.user.email})`;
+          showAuthOverlay('formOrbisPin', 'Workspace Locked · Enter Quick PIN');
+          setTimeout(() => document.getElementById('orbisPinInput')?.focus(), 80);
+          return;
+        }
+        await enterCloudSession();
+        return;
+      }
+      cloudState.mode = 'cloud';
+      cloudState.user = null;
+      updateCloudSyncUI();
+      if (!status.initialized) {
+        showAuthOverlay('authSignupForm', 'Connected · Create First Admin Account');
+        setTimeout(() => document.getElementById('setupName')?.focus(), 80);
+      } else {
+        showAuthOverlay('authLoginForm', 'Connected to Japan Kade Cloud (D1 APAC)');
+        setTimeout(() => document.getElementById('loginEmail')?.focus(), 80);
+      }
+    } catch (err) {
+      const offMsg = document.getElementById('authOfflineMsg');
+      if (offMsg) {
+        offMsg.textContent = `Could not reach ${cloudState.url} (${err.message}). Check your internet connection or use Offline Mode on this device.`;
+      }
+      showAuthOverlay('authOfflinePanel', 'Cloud Server Unreachable', true);
+    }
   }
 
   // Public API for inline onclick handlers
@@ -2740,6 +4756,17 @@
       renderDailyTracker();
     },
     openPaymentModal,
+    openCashSaleModal,
+    cancelCashSale,
+    openLabelModal,
+    reprintReceipt,
+    openInvoiceModal,
+    openInvoiceReceipt,
+    markInvoicePaid,
+    deleteInvoice,
+    requestSubscriptionPlan,
+    adminSetSubscription,
+    openSubscriptionModal,
     openContractDetails,
     openEditContractModal,
     openItemModal,
@@ -2773,9 +4800,112 @@
           db = normalizeDB(parsed);
           if (!db.settings.adminPassword) db.settings.adminPassword = pwd;
           logSystem('admin', 'Snapshot Restored by Admin', `Restored snapshot from ${dateStr}`);
-          saveDB();
+          saveDB({ replaceAll: true, force: true });
           renderAll();
           toast(`Snapshot from ${dateStr} restored!`);
+        },
+        'Verify & Restore',
+        'btn-primary'
+      );
+    },
+    openResetUserPwdModal: (userId) => {
+      const target = (cloudState.users || []).find((u) => u.id === userId);
+      if (!target) return;
+      openModal(`🔑 Reset Password — ${target.name}`, `
+        <form id="resetUsrPwdForm" class="form-stack">
+          <p style="font-size:0.84rem;color:var(--text-muted);">Set a new password for <strong>${esc(target.email)}</strong>. They will be signed out of other devices.</p>
+          <div class="form-group">
+            <label>New Password * (min 6 chars)</label>
+            <input type="password" id="resetUsrPwdInput" required minlength="6" placeholder="Min 6 characters" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-outline" style="flex:1;" onclick="document.getElementById('modalCloseBtn').click()">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex:1;">Reset Password</button>
+          </div>
+        </form>
+      `, (body) => {
+        body.querySelector('#resetUsrPwdForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          try {
+            await apiFetch(`/api/users/${encodeURIComponent(userId)}`, {
+              method: 'PATCH',
+              body: JSON.stringify({ newPassword: body.querySelector('#resetUsrPwdInput').value }),
+            });
+            await loadCloudUsersAndLogs();
+            closeModal();
+            renderCloudAndAccessSettings();
+            toast(`Password reset for ${target.email}`);
+          } catch (err) {
+            toast(err.message || 'Could not reset password.');
+          }
+        });
+      });
+    },
+    toggleUserActive: async (userId, nextActive) => {
+      try {
+        await apiFetch(`/api/users/${encodeURIComponent(userId)}`, {
+          method: 'PATCH',
+          body: JSON.stringify({ active: Boolean(nextActive) }),
+        });
+        await loadCloudUsersAndLogs();
+        renderCloudAndAccessSettings();
+        toast(nextActive ? 'User account enabled!' : 'User account disabled.');
+      } catch (err) {
+        toast(err.message || 'Could not update user status.');
+      }
+    },
+    deleteUserAccount: (userId) => {
+      const target = (cloudState.users || []).find((u) => u.id === userId);
+      if (!target) return;
+      requireAdminPassword(
+        'Delete User Login',
+        `Permanently remove email login access for <strong>${esc(target.name)}</strong> (${esc(target.email)})?`,
+        '',
+        async () => {
+          try {
+            await apiFetch(`/api/users/${encodeURIComponent(userId)}`, { method: 'DELETE' });
+            await loadCloudUsersAndLogs();
+            renderCloudAndAccessSettings();
+            toast(`Deleted user ${target.email}`);
+          } catch (err) {
+            toast(err.message || 'Could not delete user.');
+          }
+        }
+      );
+    },
+    downloadCloudBackup: (dateStr) => {
+      requireAdminPassword(
+        'Download Cloud Backup',
+        `Enter your Admin Password to download cloud backup for <strong>${esc(dateStr)}</strong>.`,
+        '',
+        async () => {
+          try {
+            const res = await apiFetch(`/api/backups/${encodeURIComponent(dateStr)}`);
+            triggerBackupDownload('manual', res.data, dateStr);
+          } catch (err) {
+            toast(err.message || 'Failed to download cloud backup.');
+          }
+        },
+        'Verify & Download',
+        'btn-primary'
+      );
+    },
+    restoreCloudBackup: (dateStr) => {
+      requireAdminPassword(
+        'Restore Cloud Backup',
+        `Restore cloud database snapshot from <strong>${esc(dateStr)}</strong> across all devices?`,
+        '',
+        async () => {
+          try {
+            const res = await apiFetch(`/api/backups/${encodeURIComponent(dateStr)}`);
+            db = normalizeDB(res.data);
+            logSystem('admin', 'Cloud Backup Restored', `Restored Cloudflare D1 backup from ${dateStr}`);
+            await performCloudSync({ replaceAll: true, force: true });
+            renderAll();
+            toast(`Cloud backup from ${dateStr} restored!`);
+          } catch (err) {
+            toast(err.message || 'Failed to restore cloud backup.');
+          }
         },
         'Verify & Restore',
         'btn-primary'
@@ -2932,9 +5062,413 @@
     },
   };
 
-  // Init
+  function checkScheduledCollectionReminder() {
+    if (document.body.classList.contains('auth-locked')) return;
+    if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+    const remTime = db.settings?.reminderTime || '09:00';
+    const now = new Date();
+    const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const today = todayISO();
+    if (hhmm >= remTime && localStorage.getItem('japan_kade_reminded_date') !== today) {
+      localStorage.setItem('japan_kade_reminded_date', today);
+      sendDailyCollectionNotification(false);
+    }
+  }
+
+  // ---------------- Invoices (Any Other Business) ----------------
+  function ensureInvoices() {
+    if (!Array.isArray(db.invoices)) db.invoices = [];
+    return db.invoices;
+  }
+
+  function nextInvoiceNo() {
+    const invs = ensureInvoices();
+    const maxN = invs.reduce((m, x) => Math.max(m, Number(/^INV-(\d+)$/i.exec(x.invoiceNo || '')?.[1] || 0)), 0);
+    return `INV-${String(maxN + 1).padStart(4, '0')}`;
+  }
+
+  function renderInvoices() {
+    const invs = ensureInvoices().slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const totalBilled = invs.reduce((s, x) => s + (Number(x.total) || 0), 0);
+    const paidAmt = invs.filter((x) => x.status === 'Paid').reduce((s, x) => s + (Number(x.total) || 0), 0);
+    const pendingAmt = Math.max(0, totalBilled - paidAmt);
+
+    const kpiEl = document.getElementById('invoiceKpisGrid');
+    if (kpiEl) {
+      kpiEl.innerHTML = `
+        <div class="kpi-card"><span class="kpi-label">Total Invoices</span><strong class="kpi-value">${invs.length}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Total Billed</span><strong class="kpi-value">${fmtMoney(totalBilled)}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Paid</span><strong class="kpi-value" style="color:var(--success)">${fmtMoney(paidAmt)}</strong></div>
+        <div class="kpi-card"><span class="kpi-label">Pending</span><strong class="kpi-value" style="color:var(--danger)">${fmtMoney(pendingAmt)}</strong></div>
+      `;
+    }
+
+    const wrap = document.getElementById('invoicesTableWrap');
+    if (!wrap) return;
+    if (!invs.length) {
+      wrap.innerHTML = `<div class="empty-state">No invoices yet. Click <strong>+ New Invoice</strong> to create your first invoice.</div>`;
+      return;
+    }
+    wrap.innerHTML = `
+      <table>
+        <thead><tr><th>Invoice #</th><th>Date</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${invs.map((inv) => `
+            <tr>
+              <td><span class="code-pill">${esc(inv.invoiceNo)}</span></td>
+              <td>${esc(inv.date)}</td>
+              <td><strong>${esc(inv.customerName)}</strong>${inv.customerPhone ? `<br><small style="color:var(--text-muted)">${esc(inv.customerPhone)}</small>` : ''}</td>
+              <td>${(inv.items || []).length} item(s)<br><small style="color:var(--text-muted)">${esc((inv.items || []).map((i) => i.desc).slice(0, 2).join(', '))}</small></td>
+              <td><strong>${fmtMoney(inv.total)}</strong></td>
+              <td><span class="badge ${inv.status === 'Paid' ? 'badge-on_time' : 'badge-late'}">${esc(inv.status)}</span></td>
+              <td style="white-space:nowrap;">
+                <button class="btn btn-primary btn-xs" onclick="app.openInvoiceReceipt('${inv.id}')">Print / View</button>
+                ${inv.status !== 'Paid' ? `<button class="btn btn-success btn-xs" onclick="app.markInvoicePaid('${inv.id}')">Mark Paid</button>` : ''}
+                <button class="btn btn-danger-outline btn-xs" onclick="app.deleteInvoice('${inv.id}')">Del</button>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function openInvoiceModal() {
+    openModal('New Invoice — ' + (db.settings?.bizName || 'Business Hub'), `
+      <form id="invoiceForm" class="form-stack">
+        <div class="form-row">
+          <div class="form-group"><label>Invoice # *</label><input type="text" id="invNo" value="${esc(nextInvoiceNo())}" required /></div>
+          <div class="form-group"><label>Date *</label><input type="date" id="invDate" value="${todayISO()}" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Customer Name *</label><input type="text" id="invCusName" required placeholder="Customer or Company Name" /></div>
+          <div class="form-group"><label>Phone (optional)</label><input type="text" id="invCusPhone" placeholder="07X XXX XXXX" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Address (optional)</label><input type="text" id="invCusAddr" placeholder="Customer address" /></div>
+          <div class="form-group"><label>Status</label><select id="invStatus"><option value="Paid">Paid</option><option value="Pending">Pending</option></select></div>
+        </div>
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label style="margin:0;">Items / Services *</label>
+            <button type="button" class="btn btn-outline btn-xs" id="invAddLineBtn">+ Add Item</button>
+          </div>
+          <div id="invLinesBox" class="form-stack" style="gap:6px;"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Discount (Rs.)</label><input type="number" id="invDiscount" min="0" value="0" /></div>
+          <div class="form-group"><label>Note (optional)</label><input type="text" id="invNote" placeholder="Thank you note or payment terms" /></div>
+        </div>
+        <div class="calc-preview" id="invTotalPreview">Grand Total: <strong>Rs. 0</strong></div>
+        <button type="submit" class="btn btn-primary">Save &amp; Print Invoice</button>
+      </form>
+    `, (body) => {
+      const box = body.querySelector('#invLinesBox');
+      const discInp = body.querySelector('#invDiscount');
+      const prevEl = body.querySelector('#invTotalPreview');
+
+      const recalc = () => {
+        let sub = 0;
+        box.querySelectorAll('.inv-line-row').forEach((row) => {
+          const q = Number(row.querySelector('.inv-q').value) || 0;
+          const p = Number(row.querySelector('.inv-p').value) || 0;
+          sub += q * p;
+        });
+        const disc = Math.max(0, Number(discInp.value) || 0);
+        const total = Math.max(0, sub - disc);
+        prevEl.innerHTML = `<div>Subtotal: <strong>${fmtMoney(sub)}</strong></div><div>Grand Total: <strong style="color:var(--primary);font-size:1.05rem;">${fmtMoney(total)}</strong></div>`;
+      };
+
+      const addLine = (desc = '', qty = 1, price = '') => {
+        const row = document.createElement('div');
+        row.className = 'inv-line-row';
+        row.innerHTML = `
+          <input type="text" class="inv-d" placeholder="Item / Service description" value="${esc(desc)}" required />
+          <input type="number" class="inv-q" min="1" value="${qty}" required />
+          <input type="number" class="inv-p" min="0" placeholder="Price" value="${price}" required />
+          <button type="button" class="btn btn-danger-outline btn-xs inv-rm">✕</button>
+        `;
+        row.querySelector('.inv-q').addEventListener('input', recalc);
+        row.querySelector('.inv-p').addEventListener('input', recalc);
+        row.querySelector('.inv-rm').addEventListener('click', () => {
+          if (box.querySelectorAll('.inv-line-row').length > 1) {
+            row.remove();
+            recalc();
+          }
+        });
+        box.appendChild(row);
+        recalc();
+      };
+
+      addLine();
+      body.querySelector('#invAddLineBtn').addEventListener('click', () => addLine());
+      discInp.addEventListener('input', recalc);
+
+      body.querySelector('#invoiceForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const items = [];
+        box.querySelectorAll('.inv-line-row').forEach((row) => {
+          const desc = row.querySelector('.inv-d').value.trim();
+          const qty = Math.max(1, Number(row.querySelector('.inv-q').value) || 1);
+          const price = Math.max(0, Number(row.querySelector('.inv-p').value) || 0);
+          if (desc) items.push({ desc, qty, price, total: qty * price });
+        });
+        if (!items.length) {
+          toast('Please add at least one item.');
+          return;
+        }
+        const subtotal = items.reduce((s, x) => s + x.total, 0);
+        const discount = Math.max(0, Number(discInp.value) || 0);
+        const total = Math.max(0, subtotal - discount);
+        const inv = {
+          id: uid('inv'),
+          invoiceNo: body.querySelector('#invNo').value.trim(),
+          date: body.querySelector('#invDate').value || todayISO(),
+          customerName: body.querySelector('#invCusName').value.trim(),
+          customerPhone: body.querySelector('#invCusPhone').value.trim(),
+          customerAddress: body.querySelector('#invCusAddr').value.trim(),
+          status: body.querySelector('#invStatus').value,
+          items,
+          subtotal,
+          discount,
+          total,
+          note: body.querySelector('#invNote').value.trim(),
+        };
+        ensureInvoices().unshift(inv);
+        logActivity('sale', 'Invoice Created', `${inv.invoiceNo} — ${inv.customerName}`, total, inv.date);
+        saveDB();
+        renderAll();
+        openInvoiceReceipt(inv.id);
+      });
+    });
+  }
+
+  function invoiceReceiptHtml(inv) {
+    const biz = db.settings?.bizName || 'Business Hub';
+    const itemRows = (inv.items || []).map((it) => `
+      <tr>
+        <td>${esc(it.desc)} <small style="color:#64748b;">(${it.qty} × ${fmtMoney(it.price)})</small></td>
+        <td><strong>${fmtMoney(it.total)}</strong></td>
+      </tr>
+    `).join('');
+    return `
+      <div class="rc">
+        <div class="rc-head">
+          <div>
+            <h2>${esc(biz)}</h2>
+            <p>${esc(db.settings?.bizAddress || 'Sri Lanka')} · ${esc(db.settings?.bizPhone || '')}</p>
+          </div>
+          <span class="rc-badge">${inv.status === 'Paid' ? 'INVOICE · PAID' : 'INVOICE'}</span>
+        </div>
+        <div class="rc-hero">
+          <div>
+            <div class="rc-hero-label">Invoice Total</div>
+            <div class="rc-hero-amt">${fmtMoney(inv.total)}</div>
+          </div>
+          <div class="rc-hero-meta">
+            <span class="rc-hero-method">${esc(inv.invoiceNo)}</span>
+            <div>${esc(inv.date)}</div>
+          </div>
+        </div>
+        <div class="rc-card">
+          <table>
+            <tr><td>Customer</td><td><strong>${esc(inv.customerName)}${inv.customerPhone ? ` · ${esc(inv.customerPhone)}` : ''}</strong></td></tr>
+            ${inv.customerAddress ? `<tr><td>Address</td><td><strong>${esc(inv.customerAddress)}</strong></td></tr>` : ''}
+            ${itemRows}
+            ${inv.discount > 0 ? `<tr><td>Discount</td><td><strong>- ${fmtMoney(inv.discount)}</strong></td></tr>` : ''}
+            <tr><td><strong>Grand Total</strong></td><td><strong style="color:#059669;">${fmtMoney(inv.total)}</strong></td></tr>
+          </table>
+        </div>
+        ${inv.note ? `<div style="font-size:0.78rem;color:var(--text-muted);text-align:center;">${esc(inv.note)}</div>` : ''}
+        <div class="rc-foot">
+          <div class="rc-signs">
+            <div>Customer Signature</div>
+            <div>Authorized Signature</div>
+          </div>
+          <div class="rc-thanks">Thank you for your business with ${esc(biz)}!</div>
+          <div class="rc-powered">Powered by <strong>Business Hub</strong></div>
+        </div>
+      </div>
+    `;
+  }
+
+  function openInvoiceReceipt(invId) {
+    const inv = ensureInvoices().find((x) => x.id === invId);
+    if (!inv) return;
+    openModal(`Invoice ${inv.invoiceNo}`, `
+      <div class="form-stack">
+        ${invoiceReceiptHtml(inv)}
+        <button type="button" class="btn btn-primary" id="printInvoiceBtn">Print Invoice (A5)</button>
+      </div>
+    `, (body) => {
+      body.querySelector('#printInvoiceBtn').addEventListener('click', () => {
+        printHtmlDirect(`<!DOCTYPE html><meta charset="UTF-8"><title>${esc(inv.invoiceNo)}</title><style>
+          @page { size: A5 portrait; margin: 9mm; }
+          * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #0f172a; }
+          .rc { display: flex; flex-direction: column; gap: 4mm; min-height: 188mm; }
+          .rc-head { display: flex; justify-content: space-between; align-items: center; gap: 4mm; padding: 4.5mm 5mm; border-radius: 3mm; background: linear-gradient(135deg, #0d223a 0%, #1d4466 60%, #2f6187 100%); color: #fff; }
+          .rc-head h2 { margin: 0 0 1mm; font-size: 15pt; font-weight: 800; }
+          .rc-head p { margin: 0; font-size: 8.5pt; color: rgba(255,255,255,0.86); }
+          .rc-badge { font-size: 7.5pt; font-weight: 800; letter-spacing: 0.05em; padding: 1.5mm 3mm; border-radius: 999px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3); color: #fff; white-space: nowrap; }
+          .rc-hero { display: flex; justify-content: space-between; align-items: center; padding: 3.5mm 4.5mm; border-radius: 2.5mm; background: #f1f6fa; border: 1px solid #cbd9e6; }
+          .rc-hero-label { font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; }
+          .rc-hero-amt { font-size: 17pt; font-weight: 800; color: #059669; margin-top: 0.5mm; }
+          .rc-hero-meta { text-align: right; font-size: 8.5pt; color: #475569; }
+          .rc-hero-method { display: inline-block; padding: 0.8mm 2.8mm; border-radius: 999px; background: #dcebf5; color: #1d4466; font-weight: 700; font-size: 8pt; margin-bottom: 1mm; }
+          .rc-card { border: 1px solid #cbd9e6; border-radius: 2.5mm; overflow: hidden; }
+          table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+          td { padding: 2.6mm 3.5mm; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+          tr:last-child td { border-bottom: none; }
+          tr:nth-child(even) td { background: #f8fafc; }
+          td + td { text-align: right; }
+          .rc-foot { margin-top: auto; display: flex; flex-direction: column; gap: 3.5mm; }
+          .rc-signs { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; padding-top: 6mm; font-size: 8pt; color: #64748b; text-align: center; }
+          .rc-signs div { border-top: 1px dashed #94a3b8; padding-top: 1.5mm; }
+          .rc-thanks { text-align: center; font-size: 8pt; color: #64748b; }
+          .rc-powered { text-align: center; font-size: 7.5pt; color: #64748b; letter-spacing: 0.04em; padding-top: 2mm; border-top: 1px dashed #cbd5e1; }
+        </style>${invoiceReceiptHtml(inv)}`);
+      });
+    });
+  }
+
+  function markInvoicePaid(invId) {
+    const inv = ensureInvoices().find((x) => x.id === invId);
+    if (!inv) return;
+    inv.status = 'Paid';
+    logActivity('payment', 'Invoice Paid', `${inv.invoiceNo} — ${inv.customerName}`, inv.total, todayISO());
+    saveDB();
+    renderAll();
+    toast(`${inv.invoiceNo} marked as Paid!`);
+  }
+
+  function deleteInvoice(invId) {
+    const inv = ensureInvoices().find((x) => x.id === invId);
+    if (!inv) return;
+    requireAdminPassword('Delete Invoice', `Delete invoice <strong>${esc(inv.invoiceNo)}</strong> (${fmtMoney(inv.total)})?`, '', () => {
+      db.invoices = ensureInvoices().filter((x) => x.id !== invId);
+      logSystem('admin', 'Invoice Deleted by Admin', `${inv.invoiceNo} — ${inv.customerName}`, inv.total);
+      saveDB();
+      renderAll();
+      toast('Invoice deleted.');
+    });
+  }
+
+  // ---------------- Business Hub Portal ----------------
+  function initBusinessHub() {
+    const overlay = document.getElementById('businessHubOverlay');
+    const grid = document.getElementById('bhTypeGrid');
+    const form = document.getElementById('bhRegisterForm');
+    const nameInput = document.getElementById('bhBizNameInput');
+    const switchBtn = document.getElementById('openBusinessHubBtn');
+    if (!overlay || !grid || !form || !nameInput) return;
+
+    const getSavedNames = () => {
+      try { return JSON.parse(localStorage.getItem('business_hub_names') || '{}'); } catch { return {}; }
+    };
+    let selectedType = 'electric';
+    try {
+      const prof = JSON.parse(localStorage.getItem('business_hub_profile') || 'null');
+      if (prof?.type) selectedType = prof.type;
+    } catch {}
+
+    const syncSelection = (type) => {
+      selectedType = type;
+      grid.querySelectorAll('.bh-card').forEach((btn) => btn.classList.toggle('active', btn.dataset.bhType === type));
+      const names = getSavedNames();
+      const defaults = { electric: db.settings?.bizName || 'Japan Kade', seettu: 'සීට්ටු ව්‍යාපාරය', cheques: 'PD Cheque Finance', invoice: 'My Business' };
+      nameInput.value = names[type] || defaults[type] || '';
+    };
+
+    const applyWorkspaceProfile = (type, bizName) => {
+      db.settings.bizName = bizName;
+      db.settings.bizType = type;
+      const brandEl = document.getElementById('brandNameDisplay');
+      const subEl = document.getElementById('brandSubDisplay');
+      const authTitle = document.getElementById('authBizTitle');
+      if (brandEl) brandEl.textContent = bizName;
+      if (authTitle) authTitle.textContent = `${bizName} · Business Hub`;
+      if (subEl) subEl.textContent = type === 'invoice' ? 'Invoice & Billing · Business Hub' : 'Electric & Installments · Business Hub';
+      document.title = `${bizName} — Business Hub`;
+      saveDB();
+      if (type === 'invoice') navigate('invoices');
+      else navigate('dashboard');
+    };
+
+    grid.querySelectorAll('.bh-card').forEach((btn) => {
+      btn.addEventListener('click', () => syncSelection(btn.dataset.bhType));
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bizName = nameInput.value.trim();
+      if (!bizName) {
+        toast('Please enter your Business Name.');
+        nameInput.focus();
+        return;
+      }
+      const names = getSavedNames();
+      names[selectedType] = bizName;
+      localStorage.setItem('business_hub_names', JSON.stringify(names));
+      localStorage.setItem('business_hub_profile', JSON.stringify({ type: selectedType, name: bizName }));
+      sessionStorage.setItem('bh_entered', '1');
+
+      if (selectedType === 'seettu' || selectedType === 'cheques') {
+        window.location.href = `modules/cheque-seettu/index.html?biz=${encodeURIComponent(selectedType)}&name=${encodeURIComponent(bizName)}`;
+        return;
+      }
+
+      overlay.classList.remove('open');
+      applyWorkspaceProfile(selectedType, bizName);
+      toast(`${bizName} registered under Business Hub!`);
+    });
+
+    if (switchBtn) {
+      switchBtn.addEventListener('click', () => {
+        syncSelection(db.settings?.bizType || selectedType || 'electric');
+        overlay.classList.add('open');
+      });
+    }
+
+    document.getElementById('bhSubPill')?.addEventListener('click', openSubscriptionModal);
+    document.getElementById('bhSubSignOutBtn')?.addEventListener('click', () => {
+      document.getElementById('bhSubGate').style.display = 'none';
+      if (cloudState.mode === 'cloud') logoutCloud();
+      else document.getElementById('businessHubOverlay')?.classList.add('open');
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('hub') === '1') {
+      syncSelection(selectedType);
+      overlay.classList.add('open');
+    } else if (sessionStorage.getItem('bh_entered') === '1') {
+      try {
+        const prof = JSON.parse(localStorage.getItem('business_hub_profile') || 'null');
+        if (prof?.name && (prof.type === 'electric' || prof.type === 'invoice')) {
+          overlay.classList.remove('open');
+          applyWorkspaceProfile(prof.type, prof.name);
+        } else {
+          syncSelection(selectedType);
+        }
+      } catch {
+        syncSelection(selectedType);
+      }
+    } else {
+      syncSelection(selectedType);
+    }
+  }
+
+  // Init & Cloud Auth Boot
   bindEvents();
-  renderAll();
-  setTimeout(checkDailyAutoBackup, 1200);
-  setInterval(checkDailyAutoBackup, 60000);
+  initBusinessHub();
+  initializeAuthAndBoot();
+  setInterval(pollCloudRevision, 25000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') pollCloudRevision();
+  });
+  window.addEventListener('focus', () => pollCloudRevision());
+  setInterval(() => {
+    checkDailyAutoBackup();
+    checkScheduledCollectionReminder();
+  }, 60000);
 })();
